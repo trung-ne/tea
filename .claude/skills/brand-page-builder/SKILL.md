@@ -31,9 +31,15 @@ này. Luôn đọc `CLAUDE.md` và `PLAN.md` ở root trước khi bắt đầu 
    placeholder trung tính (không lấy ảnh từ yihetang.com.vn).
 6. Nếu section có form (liên hệ, báo giá, tư vấn, đăng ký nhượng quyền), tái sử dụng modal chung
    trong `components/shared/ContactModals.tsx` thay vì tạo modal riêng.
-7. Kiểm tra responsive: site gốc ưu tiên mobile (nút gọi/Zalo/Messenger nổi góc màn hình) — luôn
+7. Nếu section cần animation/scroll-reveal, dùng component trong `components/shared/`
+   (`AnimatedSection`, `CharReveal`, `ImageReveal`/`ParallaxImageReveal`, `StaggerContainer` +
+   `StaggerItem`) và hằng số từ `lib/animations.ts` — không viết `motion.div` với số liệu
+   tuỳ tiện. Tham khảo pattern ở `C:\Users\USER\Documents\pho\pho-restaurant` (đặc biệt
+   `components/home/HeroSection.tsx`, `components/home/OriginSection.tsx`,
+   `components/shared/CharReveal.tsx`, `lib/animations.ts`) nếu cần ví dụ cụ thể.
+8. Kiểm tra responsive: site gốc ưu tiên mobile (nút gọi/Zalo/Messenger nổi góc màn hình) — luôn
    test breakpoint mobile trước.
-8. Sau khi code xong, chạy `npm run lint` / `npm run build` (hoặc lệnh tương ứng) để chắc chắn
+9. Sau khi code xong, chạy `npm run lint` / `npm run build` (hoặc lệnh tương ứng) để chắc chắn
    không có lỗi type trước khi báo hoàn thành.
 
 ## Quy trình khi đổi thương hiệu (rebrand)

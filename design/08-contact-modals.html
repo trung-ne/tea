@@ -1,0 +1,98 @@
+<!-- @dsCard group="Components" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Liên hệ &amp; Modals</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 8px 28px rgba(43,27,20,.16);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--brand-cream);color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:32px;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  .section-head{max-width:640px;margin:0 0 28px;}
+  .section-head .eyebrow{color:var(--brand-primary-dark);font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:.08em;}
+  .section-head h2{font-size:24px;margin:8px 0 0;}
+
+  .contact-grid{display:flex;gap:40px;margin-bottom:56px;background:#fff;border-radius:20px;
+    box-shadow:var(--shadow);padding:32px;}
+  .contact-info{flex:1;}
+  .contact-info .row{display:flex;gap:12px;margin-bottom:16px;font-size:14px;}
+  .contact-info .row b{min-width:90px;color:var(--brand-primary);}
+  .contact-map{flex:1;border-radius:var(--radius);background:var(--brand-cream-dark);
+    min-height:220px;display:flex;align-items:center;justify-content:center;color:var(--brand-text-muted);font-size:13px;}
+
+  .modals{display:flex;gap:24px;flex-wrap:wrap;}
+  .modal{background:#fff;border-radius:20px;box-shadow:var(--shadow);width:320px;padding:0;overflow:hidden;}
+  .modal .modal-head{background:var(--brand-primary);color:#fff;padding:18px 22px;font-weight:700;font-size:15px;
+    display:flex;justify-content:space-between;align-items:center;}
+  .modal .modal-body{padding:20px 22px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;}
+  .field input, .field textarea{width:100%;padding:9px 12px;border:1px solid var(--brand-border);
+    border-radius:10px;font-size:13px;}
+  .btn-primary{display:block;width:100%;text-align:center;background:var(--brand-primary);
+    color:#fff;padding:11px;border-radius:999px;font-weight:700;font-size:13px;margin-top:8px;border:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Liên hệ</div>
+    <h2>Trang Liên hệ</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="row"><b>Địa chỉ</b> Tầng 8, Toà nhà ABC, 139 Cầu Giấy, Hà Nội</div>
+      <div class="row"><b>Hotline</b> 1900 000 000</div>
+      <div class="row"><b>Email</b> hello@demotea.vn</div>
+      <div class="row"><b>Giờ làm việc</b> 8:30 - 18:00, Thứ 2 - Thứ 7</div>
+      <div class="row"><b>Website</b> www.demotea.vn</div>
+    </div>
+    <div class="contact-map">Bản đồ / địa điểm</div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Component dùng chung</div>
+    <h2>3 modal Liên hệ / Báo giá / Tư vấn</h2>
+  </div>
+  <div class="modals">
+    <div class="modal">
+      <div class="modal-head">Liên hệ với chúng tôi <span>✕</span></div>
+      <div class="modal-body">
+        <div class="field"><label>Họ tên *</label><input placeholder="Nguyễn Văn A" /></div>
+        <div class="field"><label>Số điện thoại *</label><input placeholder="09xxxxxxxx" /></div>
+        <div class="field"><label>Email</label><input placeholder="email@vidu.com" /></div>
+        <div class="field"><label>Địa chỉ</label><input placeholder="Địa chỉ của bạn" /></div>
+        <div class="field"><label>Ghi chú</label><textarea rows="2"></textarea></div>
+        <button class="btn-primary">Gửi liên hệ</button>
+      </div>
+    </div>
+    <div class="modal">
+      <div class="modal-head">Yêu cầu báo giá <span>✕</span></div>
+      <div class="modal-body">
+        <div class="field"><label>Sản phẩm / dịch vụ *</label><input placeholder="Trà sữa nướng" /></div>
+        <div class="field"><label>Họ tên *</label><input placeholder="Nguyễn Văn A" /></div>
+        <div class="field"><label>Số điện thoại *</label><input placeholder="09xxxxxxxx" /></div>
+        <div class="field"><label>Email</label><input placeholder="email@vidu.com" /></div>
+        <button class="btn-primary">Gửi yêu cầu</button>
+      </div>
+    </div>
+    <div class="modal">
+      <div class="modal-head">Tư vấn cho tôi <span>✕</span></div>
+      <div class="modal-body">
+        <div class="field"><label>Họ tên *</label><input placeholder="Nguyễn Văn A" /></div>
+        <div class="field"><label>Số điện thoại *</label><input placeholder="09xxxxxxxx" /></div>
+        <button class="btn-primary">Gửi yêu cầu tư vấn</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!-- @dsCard group="Layout" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Header / Footer / Floating buttons</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--brand-cream);color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:inherit;text-decoration:none;}
+
+  /* Header */
+  header{background:#fff;border-bottom:1px solid var(--brand-border);position:relative;z-index:2;}
+  .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;
+    justify-content:space-between;padding:14px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--brand-primary);}
+  .logo .mark{width:38px;height:38px;border-radius:50%;background:var(--brand-primary);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;}
+  nav{display:flex;gap:26px;align-items:center;}
+  nav .item{position:relative;font-weight:600;font-size:14px;padding:8px 0;cursor:pointer;}
+  nav .item:hover{color:var(--brand-primary);}
+  nav .item .dropdown{display:none;position:absolute;top:100%;left:-16px;background:#fff;
+    box-shadow:var(--shadow);border:1px solid var(--brand-border);border-radius:10px;
+    padding:10px;min-width:200px;}
+  nav .item:hover .dropdown{display:block;}
+  nav .dropdown a{display:block;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;}
+  nav .dropdown a:hover{background:var(--brand-cream);}
+  .hotline{display:flex;align-items:center;gap:8px;background:var(--brand-primary);color:#fff;
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;}
+
+  /* Footer */
+  footer{background:var(--brand-primary-dark);color:#E3F5E8;margin-top:80px;}
+  .footer-inner{max-width:1200px;margin:0 auto;padding:48px 24px 24px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:32px;}
+  footer h4{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px;color:var(--brand-gold);}
+  footer p, footer a{display:block;font-size:13px;line-height:1.9;color:#E9DAC9;}
+  .socials{display:flex;gap:10px;margin-top:6px;}
+  .socials span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);text-align:center;
+    padding:16px;font-size:12px;color:#C9B7A6;}
+
+  /* Floating buttons */
+  .floating{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:5;}
+  .floating .fab{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-weight:800;font-size:11px;box-shadow:var(--shadow);}
+  .fab.call{background:var(--brand-primary);}
+  .fab.zalo{background:#0068FF;}
+  .fab.messenger{background:#0F7A38;}
+
+  .demo-label{text-align:center;color:var(--brand-text-muted);font-size:12px;margin:14px 0;}
+</style>
+</head>
+<body>
+
+<div class="demo-label">HEADER (desktop)</div>
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="mark">DT</span> DEMO TEA</div>
+    <nav>
+      <a class="item" href="#">Trang chủ</a>
+      <a class="item" href="#">Về chúng tôi</a>
+      <div class="item">Sản phẩm ▾
+        <div class="dropdown">
+          <a href="#">Trà Sữa Đậm Vị</a>
+          <a href="#">Trà Sữa Healthy</a>
+          <a href="#">Trà Kem Cheese</a>
+          <a href="#">Trà Trái Cây</a>
+          <a href="#">Cà Phê</a>
+          <a href="#">Trà Nguyên Chất</a>
+          <a href="#">Topping</a>
+          <a href="#">Sản Phẩm Nổi Bật</a>
+        </div>
+      </div>
+      <div class="item">Tin tức ▾
+        <div class="dropdown">
+          <a href="#">Sản phẩm</a>
+          <a href="#">Tin Nhượng quyền</a>
+          <a href="#">Tin Demo Tea</a>
+          <a href="#">Ưu đãi - khuyến mãi</a>
+        </div>
+      </div>
+      <a class="item" href="#">Hệ thống cửa hàng</a>
+      <a class="item" href="#">Nhượng quyền</a>
+      <a class="item" href="#">Liên hệ</a>
+    </nav>
+    <div class="hotline">📞 1900 000 000</div>
+  </div>
+</header>
+
+<div class="demo-label">FOOTER</div>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Demo Tea</h4>
+      <p>Tầng 8, Toà nhà ABC, 139 Cầu Giấy, Hà Nội</p>
+      <p>Hotline: 1900 000 000</p>
+      <p>Email: hello@demotea.vn</p>
+      <p>Giờ làm việc: 8:30 - 18:00, T2 - T7</p>
+    </div>
+    <div>
+      <h4>Liên kết nhanh</h4>
+      <a href="#">Về chúng tôi</a>
+      <a href="#">Hệ thống cửa hàng</a>
+      <a href="#">Nhượng quyền</a>
+      <a href="#">Tin tức</a>
+      <a href="#">Liên hệ</a>
+    </div>
+    <div>
+      <h4>Sản phẩm</h4>
+      <a href="#">Trà Sữa Đậm Vị</a>
+      <a href="#">Trà Kem Cheese</a>
+      <a href="#">Trà Trái Cây</a>
+      <a href="#">Cà Phê</a>
+      <a href="#">Sản Phẩm Nổi Bật</a>
+    </div>
+    <div>
+      <h4>Kết nối</h4>
+      <div class="socials">
+        <span>FB</span><span>YT</span><span>IG</span><span>TT</span><span>Za</span>
+      </div>
+      <p style="margin-top:14px;font-style:italic;">"ANYTIME IS TEATIME"</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Demo Tea. All rights reserved.</div>
+</footer>
+
+<div class="floating">
+  <div class="fab call">GỌI</div>
+  <div class="fab zalo">ZALO</div>
+  <div class="fab messenger">MSG</div>
+</div>
+
+</body>
+</html>

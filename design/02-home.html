@@ -1,0 +1,212 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Trang chủ</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  section{padding:56px 24px;max-width:1200px;margin:0 auto;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 36px;}
+  .section-head .eyebrow{color:var(--brand-primary-dark);font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:.08em;}
+  .section-head h2{font-size:28px;margin:8px 0 10px;}
+  .section-head p{color:var(--brand-text-muted);font-size:14px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
+    font-weight:700;font-size:14px;border:2px solid var(--brand-primary);}
+  .btn-primary{background:var(--brand-primary);color:#fff;}
+  .btn-outline{background:transparent;color:var(--brand-primary);}
+
+  /* Hero — diagonal split like nguồn tham chiếu: mảng xanh đậm bên trái (logo+headline),
+     mảng xanh nhạt/đồi trà bên phải (visual sản phẩm) */
+  .hero{position:relative;min-height:480px;overflow:hidden;background:var(--brand-primary-light);}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--brand-primary-dark);
+    clip-path:polygon(0 0,46% 0,32% 100%,0 100%);}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(160deg,var(--brand-primary) 0%,var(--brand-primary-light) 100%);
+    clip-path:polygon(46% 0,100% 0,100% 100%,32% 100%);}
+  .mountains{position:absolute;left:30%;right:0;bottom:0;height:55%;z-index:0;}
+  .mountains span{position:absolute;bottom:0;display:block;}
+  .m1{left:0;width:55%;height:100%;background:rgba(255,255,255,.10);
+    clip-path:polygon(0 100%,38% 15%,70% 100%);}
+  .m2{left:20%;width:50%;height:78%;background:rgba(255,255,255,.16);
+    clip-path:polygon(0 100%,45% 0,100% 100%);}
+  .m3{left:55%;width:45%;height:60%;background:rgba(255,255,255,.12);
+    clip-path:polygon(0 100%,50% 10%,100% 100%);}
+  .hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:64px 24px;
+    display:flex;align-items:center;gap:48px;min-height:480px;}
+  .hero-text{flex:1;color:#fff;}
+  .hero-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:28px;}
+  .hero-logo .mark{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand-primary-dark);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .hero-text .eyebrow{color:#EAF9EE;opacity:.85;font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase;}
+  .hero-text h1{font-size:44px;line-height:1.12;margin:14px 0 18px;text-transform:uppercase;font-weight:800;}
+  .hero-text p{color:#EAF9EE;opacity:.9;font-size:15px;margin-bottom:26px;max-width:420px;}
+  .hero-text .btn-outline{border-color:#fff;color:#fff;}
+  .hero-visual{flex:1;position:relative;z-index:1;height:340px;display:flex;align-items:flex-end;
+    justify-content:center;gap:22px;}
+  .cup{width:104px;border-radius:16px 16px 34px 34px/16px 16px 44px 44px;position:relative;
+    box-shadow:0 14px 30px rgba(0,0,0,.18);}
+  .cup::before{content:"";position:absolute;top:-12px;left:6px;right:6px;height:18px;border-radius:50%;
+    background:#fff;border:3px solid var(--brand-primary-dark);}
+  .cup .brand{position:absolute;left:0;right:0;text-align:center;font-size:9px;font-weight:800;
+    color:var(--brand-primary-dark);letter-spacing:.04em;}
+  .cup.tall{height:210px;background:linear-gradient(#fff 0 40%,var(--brand-primary) 40% 100%);}
+  .cup.tall .brand{top:48%;}
+  .cup.short{height:170px;background:linear-gradient(#fff 0 34%,var(--brand-primary-dark) 34% 100%);}
+  .cup.short .brand{top:42%;}
+
+  /* About teaser */
+  .about{display:flex;gap:48px;align-items:center;}
+  .about-visual{flex:1;height:280px;border-radius:var(--radius);background:var(--brand-cream-dark);
+    display:flex;align-items:center;justify-content:center;color:var(--brand-primary);font-weight:700;}
+  .about-text{flex:1;}
+  .about-text h2{font-size:26px;margin-bottom:12px;}
+  .about-text p{color:var(--brand-text-muted);font-size:14px;line-height:1.8;margin-bottom:20px;}
+
+  /* Products grid */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .product-card{border:1px solid var(--brand-border);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);}
+  .product-card .thumb{height:140px;background:linear-gradient(180deg,#EAFBF0,var(--brand-cream-dark));
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;}
+  .product-card .thumb .mini-cup{width:52px;height:78px;border-radius:8px 8px 16px 16px/8px 8px 22px 22px;
+    background:linear-gradient(#fff 0 38%,var(--brand-primary) 38% 100%);position:relative;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);}
+  .product-card .thumb .mini-cup::before{content:"";position:absolute;top:-6px;left:3px;right:3px;
+    height:10px;border-radius:50%;background:#fff;border:2px solid var(--brand-primary-dark);}
+  .product-card .body{padding:14px;}
+  .product-card .name{font-weight:700;font-size:14px;margin-bottom:4px;}
+  .product-card .price{color:var(--brand-primary);font-weight:700;font-size:13px;}
+  .center{text-align:center;margin-top:28px;}
+
+  /* Store gallery */
+  .gallery-bg{background:var(--brand-cream);}
+  .grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+  .gallery-tile{height:90px;border-radius:10px;background:var(--brand-cream-dark);}
+  .store-stats{display:flex;justify-content:center;gap:60px;margin-top:32px;text-align:center;}
+  .store-stats .num{font-size:32px;font-weight:800;color:var(--brand-primary);}
+  .store-stats .label{font-size:13px;color:var(--brand-text-muted);}
+
+  /* News */
+  .grid-4-news{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .news-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--brand-border);}
+  .news-card .thumb{height:120px;background:var(--brand-cream-dark);}
+  .news-card .body{padding:14px;}
+  .news-card .tag{color:var(--brand-primary-dark);font-size:11px;font-weight:700;text-transform:uppercase;}
+  .news-card .title{font-weight:700;font-size:14px;margin:6px 0;}
+  .news-card .date{font-size:12px;color:var(--brand-text-muted);}
+
+  /* Franchise CTA */
+  .franchise-cta{background:var(--brand-primary);border-radius:24px;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:48px;}
+  .franchise-cta h2{font-size:24px;margin:0 0 8px;}
+  .franchise-cta p{opacity:.85;font-size:14px;margin:0;}
+  .franchise-cta .btn-outline{border-color:#fff;color:#fff;}
+
+  .demo-label{text-align:center;color:var(--brand-text-muted);font-size:12px;padding-top:16px;}
+</style>
+</head>
+<body>
+
+<div class="demo-label">TRANG CHỦ</div>
+
+<div class="hero">
+  <div class="mountains"><span class="m1"></span><span class="m2"></span><span class="m3"></span></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-logo"><span class="mark">DT</span> DEMO TEA</div>
+      <div class="eyebrow">Nhượng quyền trà sữa nướng</div>
+      <h1>Anytime is<br/>Teatime</h1>
+      <p>Thương hiệu trà sữa nướng độc quyền công thức, đồng hành cùng hàng chục cửa hàng trên toàn quốc.</p>
+      <div style="display:flex;gap:14px;">
+        <span class="btn btn-primary" style="background:#fff;color:var(--brand-primary-dark);border-color:#fff;">Xem menu</span>
+        <span class="btn btn-outline">Đăng ký nhượng quyền</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cup short"><div class="brand">DEMO<br/>TEA</div></div>
+      <div class="cup tall"><div class="brand">DEMO<br/>TEA</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="about">
+  <div class="about-visual">Ảnh giới thiệu thương hiệu</div>
+  <div class="about-text">
+    <div class="section-head" style="text-align:left;margin:0;">
+      <div class="eyebrow">Về chúng tôi</div>
+      <h2>Thương hiệu trà sữa nướng chính hãng</h2>
+    </div>
+    <p>Demo Tea mang đến trải nghiệm thức uống trà sữa nướng độc đáo, công thức riêng biệt, cùng dịch vụ khách hàng tận tâm tại mọi cửa hàng.</p>
+    <span class="btn btn-outline">Xem thêm</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Menu</div>
+    <h2>Sản phẩm nổi bật</h2>
+    <p>Những thức uống được yêu thích nhất tại Demo Tea.</p>
+  </div>
+  <div class="grid-4">
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà sữa nướng</div><div class="price">36.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Xanh sữa nướng</div><div class="price">38.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Bạch lan hoa</div><div class="price">40.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Hoa quả sơn cực phẩm</div><div class="price">42.000đ</div></div></div>
+  </div>
+  <div class="center"><span class="btn btn-outline">Xem toàn bộ menu</span></div>
+</section>
+
+<section class="gallery-bg">
+  <div class="section-head">
+    <div class="eyebrow">Không gian</div>
+    <h2>Hệ thống cửa hàng</h2>
+  </div>
+  <div class="grid-6">
+    <div class="gallery-tile"></div><div class="gallery-tile"></div><div class="gallery-tile"></div>
+    <div class="gallery-tile"></div><div class="gallery-tile"></div><div class="gallery-tile"></div>
+  </div>
+  <div class="store-stats">
+    <div><div class="num">60+</div><div class="label">Cửa hàng toàn quốc</div></div>
+    <div><div class="num">63</div><div class="label">Tỉnh thành</div></div>
+    <div><div class="num">2019</div><div class="label">Năm thành lập</div></div>
+  </div>
+  <div class="center"><span class="btn btn-outline">Xem hệ thống cửa hàng</span></div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Blog</div>
+    <h2>Tin tức mới nhất</h2>
+  </div>
+  <div class="grid-4-news">
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tag">Tin thương hiệu</div><div class="title">Demo Tea chính thức ra mắt bộ nhận diện mới</div><div class="date">20/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tag">Nhượng quyền</div><div class="title">Chính sách nhượng quyền 2026</div><div class="date">18/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tag">Sản phẩm</div><div class="title">Ra mắt dòng trà Ô Long mới</div><div class="date">15/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tag">Ưu đãi</div><div class="title">Mua 1 tặng 1 mỗi thứ Ba hàng tuần</div><div class="date">10/07/2026</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="franchise-cta">
+    <div>
+      <h2>Cùng hợp tác phát triển với Demo Tea</h2>
+      <p>Mô hình nhượng quyền linh hoạt, hỗ trợ toàn diện từ setup đến vận hành.</p>
+    </div>
+    <span class="btn btn-outline">Đăng ký nhượng quyền</span>
+  </div>
+</section>
+
+</body>
+</html>

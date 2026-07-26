@@ -1,0 +1,63 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Hệ thống cửa hàng</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 24px;}
+  .banner{background:var(--brand-primary);color:#fff;border-radius:20px;padding:36px;
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;}
+  .banner h2{margin:0 0 6px;font-size:22px;}
+  .banner p{margin:0;opacity:.85;font-size:13px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;
+    font-weight:700;font-size:13px;border:2px solid #fff;color:#fff;}
+  .filter-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+  .filter-row select{padding:10px 16px;border-radius:10px;border:1px solid var(--brand-border);
+    font-size:13px;min-width:220px;}
+  .filter-row .count{font-weight:700;color:var(--brand-primary);}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .store-card{border:1px solid var(--brand-border);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);}
+  .store-card .thumb{height:120px;background:var(--brand-cream-dark);}
+  .store-card .body{padding:16px;}
+  .store-card .name{font-weight:700;font-size:14px;margin-bottom:6px;}
+  .store-card .addr{font-size:13px;color:var(--brand-text-muted);margin-bottom:4px;}
+  .store-card .phone{font-size:13px;color:var(--brand-primary);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <div>
+      <h2>Tham gia hợp tác cùng Demo Tea</h2>
+      <p>Mở rộng thương hiệu trên toàn quốc cùng chúng tôi.</p>
+    </div>
+    <span class="btn">Đăng ký nhượng quyền</span>
+  </div>
+
+  <div class="filter-row">
+    <select><option>Chọn tỉnh thành</option><option>Hà Nội</option><option>TP. Hồ Chí Minh</option><option>Đà Nẵng</option></select>
+    <div class="count">53 cửa hàng</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Cầu Giấy</div><div class="addr">139 Cầu Giấy, Hà Nội</div><div class="phone">1900 000 000</div></div></div>
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Nguyễn Trãi</div><div class="addr">220 Nguyễn Trãi, Thanh Xuân, Hà Nội</div><div class="phone">1900 000 000</div></div></div>
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Quận 1</div><div class="addr">88 Lê Lợi, Q1, TP.HCM</div><div class="phone">1900 000 000</div></div></div>
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Hải Châu</div><div class="addr">45 Nguyễn Văn Linh, Đà Nẵng</div><div class="phone">1900 000 000</div></div></div>
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Bình Thạnh</div><div class="addr">12 Điện Biên Phủ, TP.HCM</div><div class="phone">1900 000 000</div></div></div>
+    <div class="store-card"><div class="thumb"></div><div class="body"><div class="name">Demo Tea Ninh Kiều</div><div class="addr">30 Hòa Bình, Cần Thơ</div><div class="phone">1900 000 000</div></div></div>
+  </div>
+</div>
+</body>
+</html>

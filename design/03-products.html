@@ -1,0 +1,119 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Sản phẩm</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 24px;}
+  .breadcrumb{font-size:13px;color:var(--brand-text-muted);margin-bottom:20px;}
+  .breadcrumb b{color:var(--brand-text);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;
+    font-weight:700;font-size:13px;border:2px solid var(--brand-primary);}
+  .btn-primary{background:var(--brand-primary);color:#fff;}
+  .btn-outline{background:transparent;color:var(--brand-primary);}
+
+  /* Category tabs */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .tab{padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid var(--brand-border);color:var(--brand-text-muted);}
+  .tab.active{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary);}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .product-card{border:1px solid var(--brand-border);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);}
+  .product-card .thumb{height:140px;background:linear-gradient(180deg,#EAFBF0,var(--brand-cream-dark));
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;}
+  .product-card .thumb .mini-cup{width:52px;height:78px;border-radius:8px 8px 16px 16px/8px 8px 22px 22px;
+    background:linear-gradient(#fff 0 38%,var(--brand-primary) 38% 100%);position:relative;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);}
+  .product-card .thumb .mini-cup::before{content:"";position:absolute;top:-6px;left:3px;right:3px;
+    height:10px;border-radius:50%;background:#fff;border:2px solid var(--brand-primary-dark);}
+  .product-card .body{padding:14px;}
+  .product-card .name{font-weight:700;font-size:14px;margin-bottom:4px;}
+  .product-card .price{color:var(--brand-primary);font-weight:700;font-size:13px;}
+
+  .pagination{display:flex;justify-content:center;gap:8px;margin:32px 0 8px;}
+  .pagination span{width:34px;height:34px;border-radius:8px;border:1px solid var(--brand-border);
+    display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .pagination .active{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary);}
+
+  hr.divider{border:none;border-top:1px solid var(--brand-border);margin:56px 0;}
+
+  /* Product detail */
+  .detail{display:flex;gap:48px;}
+  .detail-image{flex:1;height:340px;border-radius:var(--radius);
+    background:linear-gradient(180deg,#EAFBF0,var(--brand-cream-dark));
+    display:flex;align-items:center;justify-content:center;color:var(--brand-primary-light);}
+  .detail-info{flex:1;}
+  .detail-info h1{font-size:26px;margin:0 0 8px;}
+  .detail-info .price{font-size:20px;font-weight:800;color:var(--brand-primary);margin-bottom:16px;}
+  .detail-info p.desc{color:var(--brand-text-muted);font-size:14px;line-height:1.8;margin-bottom:24px;}
+  .cta-row{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;}
+  .info-box{background:var(--brand-cream);border-radius:var(--radius);padding:18px;font-size:13px;
+    color:var(--brand-text-muted);}
+  .related-title{font-size:18px;font-weight:700;margin:40px 0 18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="breadcrumb">Trang chủ / <b>Sản phẩm</b></div>
+  <div class="tabs">
+    <span class="tab active">Sản Phẩm Nổi Bật</span>
+    <span class="tab">Trà Sữa Đậm Vị</span>
+    <span class="tab">Trà Sữa Healthy</span>
+    <span class="tab">Trà Kem Cheese</span>
+    <span class="tab">Trà Trái Cây</span>
+    <span class="tab">Cà Phê</span>
+    <span class="tab">Trà Nguyên Chất</span>
+    <span class="tab">Topping</span>
+  </div>
+  <div class="grid-4">
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà sữa nướng</div><div class="price">36.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Xanh sữa nướng</div><div class="price">38.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Bạch lan hoa</div><div class="price">40.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Hoa quả sơn cực phẩm</div><div class="price">42.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà Ô Long đỏ vải</div><div class="price">39.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà Ô Long đỏ sữa</div><div class="price">39.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Long tỉnh hồng hoa</div><div class="price">37.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Cà phê muối</div><div class="price">35.000đ</div></div></div>
+  </div>
+  <div class="pagination"><span class="active">1</span><span>2</span><span>›</span></div>
+
+  <hr class="divider" />
+
+  <div class="breadcrumb">Trang chủ / Sản phẩm / <b>Trà sữa nướng</b></div>
+  <div class="detail">
+    <div class="detail-image"><div class="mini-cup" style="width:120px;height:180px;border-radius:18px 18px 40px 40px/18px 18px 50px 50px;"></div></div>
+    <div class="detail-info">
+      <h1>Trà sữa nướng</h1>
+      <div class="price">36.000đ</div>
+      <p class="desc">Sự kết hợp của đường caramel béo ngậy cùng hồng trà thơm dịu — hương vị đặc trưng làm nên tên tuổi Demo Tea.</p>
+      <div class="cta-row">
+        <span class="btn btn-primary">Yêu cầu báo giá</span>
+        <span class="btn btn-outline">Tư vấn cho tôi</span>
+      </div>
+      <div class="info-box">Thông tin sản phẩm: dung tích 500ml · có thể tuỳ chỉnh đường/đá · topping thêm phí.</div>
+    </div>
+  </div>
+
+  <div class="related-title">Sản phẩm liên quan</div>
+  <div class="grid-4">
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Xanh sữa nướng</div><div class="price">38.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Bạch lan hoa</div><div class="price">40.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà Ô Long đỏ vải</div><div class="price">39.000đ</div></div></div>
+    <div class="product-card"><div class="thumb"><div class="mini-cup"></div></div><div class="body"><div class="name">Trà Ô Long đỏ sữa</div><div class="price">39.000đ</div></div></div>
+  </div>
+</div>
+</body>
+</html>

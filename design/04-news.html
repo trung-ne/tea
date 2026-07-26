@@ -1,0 +1,81 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Tin tức</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 24px;}
+  .breadcrumb{font-size:13px;color:var(--brand-text-muted);margin-bottom:20px;}
+  .breadcrumb b{color:var(--brand-text);}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .tab{padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid var(--brand-border);color:var(--brand-text-muted);}
+  .tab.active{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary);}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .news-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--brand-border);}
+  .news-card .thumb{height:150px;background:var(--brand-cream-dark);}
+  .news-card .body{padding:16px;}
+  .news-card .tagline{color:var(--brand-primary-dark);font-size:11px;font-weight:700;text-transform:uppercase;}
+  .news-card .title{font-weight:700;font-size:15px;margin:8px 0;}
+  .news-card .excerpt{font-size:13px;color:var(--brand-text-muted);margin-bottom:8px;}
+  .news-card .date{font-size:12px;color:var(--brand-text-muted);}
+
+  hr.divider{border:none;border-top:1px solid var(--brand-border);margin:56px 0;}
+
+  .article{max-width:760px;margin:0 auto;}
+  .article h1{font-size:28px;margin:0 0 10px;}
+  .article .meta{color:var(--brand-text-muted);font-size:13px;margin-bottom:24px;}
+  .article .cover{height:320px;border-radius:var(--radius);background:var(--brand-cream-dark);
+    margin-bottom:24px;}
+  .article p{color:var(--brand-text);font-size:15px;line-height:1.9;margin-bottom:16px;}
+  .related-title{font-size:18px;font-weight:700;margin:40px 0 18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="breadcrumb">Trang chủ / <b>Tin tức</b></div>
+  <div class="tabs">
+    <span class="tab active">Tất cả</span>
+    <span class="tab">Sản phẩm</span>
+    <span class="tab">Tin Nhượng quyền</span>
+    <span class="tab">Tin Demo Tea</span>
+    <span class="tab">Ưu đãi - khuyến mãi</span>
+  </div>
+  <div class="grid-3">
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Tin Demo Tea</div><div class="title">Demo Tea chính thức ra mắt bộ nhận diện mới</div><div class="excerpt">Thông báo chính thức về logo và bộ nhận diện thương hiệu...</div><div class="date">20/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Nhượng quyền</div><div class="title">Lễ công bố chính sách nhượng quyền 2026</div><div class="excerpt">Cập nhật chính sách hợp tác mới nhất dành cho nhà đầu tư...</div><div class="date">18/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Sản phẩm</div><div class="title">Ra mắt dòng trà Ô Long mới</div><div class="excerpt">Bộ sưu tập trà Ô Long đỏ vải, đỏ sữa chính thức lên kệ...</div><div class="date">15/07/2026</div></div></div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="breadcrumb">Trang chủ / Tin tức / <b>Demo Tea ra mắt bộ nhận diện mới</b></div>
+  <div class="article">
+    <h1>Demo Tea chính thức ra mắt bộ nhận diện thương hiệu mới</h1>
+    <div class="meta">Tin Demo Tea · 20/07/2026</div>
+    <div class="cover"></div>
+    <p>Đây là đoạn nội dung mẫu mô tả bài viết — sẽ được thay bằng nội dung thật khi triển khai, lấy từ <code>data/news.ts</code>.</p>
+    <p>Cấu trúc bài viết gồm: tiêu đề, ảnh cover, ngày đăng, nội dung chi tiết và danh sách bài liên quan bên dưới.</p>
+  </div>
+
+  <div class="related-title">Bài viết liên quan</div>
+  <div class="grid-3">
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Nhượng quyền</div><div class="title">Lễ công bố chính sách nhượng quyền 2026</div><div class="date">18/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Sản phẩm</div><div class="title">Ra mắt dòng trà Ô Long mới</div><div class="date">15/07/2026</div></div></div>
+    <div class="news-card"><div class="thumb"></div><div class="body"><div class="tagline">Ưu đãi</div><div class="title">Mua 1 tặng 1 mỗi thứ Ba</div><div class="date">10/07/2026</div></div></div>
+  </div>
+</div>
+</body>
+</html>

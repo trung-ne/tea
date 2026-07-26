@@ -1,0 +1,79 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Về chúng tôi</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px;}
+  .section-head{max-width:640px;margin:0 0 24px;}
+  .section-head .eyebrow{color:var(--brand-primary-dark);font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:.08em;}
+  .section-head h2{font-size:26px;margin:8px 0 0;}
+  .intro{display:flex;gap:40px;align-items:center;margin-bottom:60px;}
+  .intro-visual{flex:1;height:260px;border-radius:var(--radius);background:var(--brand-cream-dark);}
+  .intro-text{flex:1;font-size:14px;color:var(--brand-text-muted);line-height:1.8;}
+
+  .timeline{display:flex;justify-content:space-between;margin-bottom:60px;position:relative;}
+  .timeline::before{content:"";position:absolute;top:16px;left:0;right:0;height:2px;background:var(--brand-border);}
+  .tl-item{flex:1;text-align:center;position:relative;}
+  .tl-item .dot{width:32px;height:32px;border-radius:50%;background:var(--brand-primary);color:#fff;
+    font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;position:relative;z-index:1;}
+  .tl-item .year{font-weight:700;font-size:13px;}
+  .tl-item p{font-size:11px;color:var(--brand-text-muted);margin:4px 8px;}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:60px;}
+  .value-card{background:var(--brand-cream);border-radius:var(--radius);padding:22px;}
+  .value-card h4{margin:0 0 8px;font-size:15px;color:var(--brand-primary);}
+  .value-card p{margin:0;font-size:13px;color:var(--brand-text-muted);line-height:1.7;}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .gallery-tile{height:110px;border-radius:10px;background:var(--brand-cream-dark);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <div class="intro-visual"></div>
+    <div class="intro-text">
+      <div class="section-head" style="margin-bottom:12px;">
+        <div class="eyebrow">Câu chuyện thương hiệu</div>
+        <h2>Demo Tea — trà sữa nướng chính hãng</h2>
+      </div>
+      <p>Demo Tea được thành lập với sứ mệnh mang đến thức uống trà sữa nướng công thức độc quyền, phát triển bền vững cùng hệ thống đối tác nhượng quyền trên toàn quốc. Tầm nhìn đến 2030: hiện diện tại 63 tỉnh thành với hơn 100 cửa hàng.</p>
+    </div>
+  </div>
+
+  <div class="section-head"><div class="eyebrow">Hành trình</div><h2>Lịch sử phát triển</h2></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="dot">●</div><div class="year">2019</div><p>Cửa hàng đầu tiên khai trương</p></div>
+    <div class="tl-item"><div class="dot">●</div><div class="year">2021</div><p>Mở rộng 10+ cửa hàng</p></div>
+    <div class="tl-item"><div class="dot">●</div><div class="year">2023</div><p>20+ chi nhánh Bắc - Nam</p></div>
+    <div class="tl-item"><div class="dot">●</div><div class="year">2025</div><p>Làm mới bộ nhận diện thương hiệu</p></div>
+    <div class="tl-item"><div class="dot">●</div><div class="year">2026</div><p>60+ cửa hàng toàn quốc</p></div>
+  </div>
+
+  <div class="section-head"><div class="eyebrow">Giá trị cốt lõi</div><h2>Sứ mệnh &amp; phong cách thương hiệu</h2></div>
+  <div class="grid-3">
+    <div class="value-card"><h4>Khách hàng</h4><p>Sản phẩm tươi mới mỗi ngày, dịch vụ tận tâm, trải nghiệm nhất quán tại mọi cửa hàng.</p></div>
+    <div class="value-card"><h4>Nhân sự</h4><p>Môi trường làm việc chuyên nghiệp, cơ hội phát triển rõ ràng cho từng thành viên.</p></div>
+    <div class="value-card"><h4>Cộng đồng</h4><p>Đóng góp tích cực cho xã hội thông qua các hoạt động thiện nguyện thường niên.</p></div>
+  </div>
+
+  <div class="section-head"><div class="eyebrow">Hình ảnh</div><h2>Không gian &amp; đội ngũ</h2></div>
+  <div class="grid-4">
+    <div class="gallery-tile"></div><div class="gallery-tile"></div>
+    <div class="gallery-tile"></div><div class="gallery-tile"></div>
+  </div>
+</div>
+</body>
+</html>

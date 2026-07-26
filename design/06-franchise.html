@@ -1,0 +1,121 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Demo Tea — Nhượng quyền</title>
+<style>
+  :root{
+    --brand-primary:#1B9C4B;--brand-primary-dark:#0F7A38;--brand-primary-light:#4CC373;
+    --brand-cream:#F3FBF5;--brand-cream-dark:#E3F5E8;--brand-gold:#FFC93C;
+    --brand-text:#0B2E17;--brand-text-muted:#4B6B57;--brand-border:#D7ECDD;
+    --radius:14px;--shadow:0 4px 16px rgba(43,27,20,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--brand-text);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 24px;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 32px;}
+  .section-head .eyebrow{color:var(--brand-primary-dark);font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:.08em;}
+  .section-head h2{font-size:26px;margin:8px 0 0;}
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:64px;}
+  .model-card{border:2px solid var(--brand-border);border-radius:20px;padding:28px;}
+  .model-card.highlight{border-color:var(--brand-primary);background:var(--brand-cream);}
+  .model-card h3{font-size:18px;margin:0 0 6px;color:var(--brand-primary);}
+  .model-card .area{font-size:13px;color:var(--brand-text-muted);margin-bottom:14px;}
+  .model-card ul{margin:0;padding-left:18px;font-size:13px;color:var(--brand-text);line-height:1.9;}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:64px;}
+  .adv-card{text-align:center;padding:20px;}
+  .adv-card .icon{width:56px;height:56px;border-radius:50%;background:var(--brand-cream-dark);
+    margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-weight:800;
+    color:var(--brand-primary);}
+  .adv-card h4{font-size:14px;margin:0 0 6px;}
+  .adv-card p{font-size:12px;color:var(--brand-text-muted);margin:0;}
+
+  .steps{display:flex;justify-content:space-between;margin-bottom:64px;position:relative;}
+  .steps::before{content:"";position:absolute;top:20px;left:0;right:0;height:2px;
+    background:var(--brand-border);z-index:0;}
+  .step{flex:1;text-align:center;position:relative;z-index:1;padding:0 6px;}
+  .step .dot{width:40px;height:40px;border-radius:50%;background:var(--brand-primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 10px;}
+  .step p{font-size:11px;color:var(--brand-text-muted);margin:0;}
+
+  .form-card{max-width:520px;margin:0 auto;border:1px solid var(--brand-border);
+    border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);}
+  .form-card h3{margin:0 0 18px;font-size:18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;}
+  .field input, .field textarea{width:100%;padding:10px 12px;border:1px solid var(--brand-border);
+    border-radius:10px;font-size:13px;}
+  .btn-primary{display:inline-block;width:100%;text-align:center;background:var(--brand-primary);
+    color:#fff;padding:12px;border-radius:999px;font-weight:700;font-size:14px;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Nhượng quyền</div>
+    <h2>Hai mô hình đầu tư linh hoạt</h2>
+  </div>
+  <div class="grid-2">
+    <div class="model-card highlight">
+      <h3>Cửa hàng bán không gian</h3>
+      <div class="area">Diện tích từ 60m² trở lên</div>
+      <ul>
+        <li>Phù hợp ngân sách đầu tư lớn</li>
+        <li>Trải nghiệm khách hàng tại chỗ, có chỗ ngồi</li>
+        <li>Xây dựng thương hiệu địa phương lâu dài</li>
+      </ul>
+    </div>
+    <div class="model-card">
+      <h3>Cửa hàng bán mang đi</h3>
+      <div class="area">Diện tích dưới 60m²</div>
+      <ul>
+        <li>Phù hợp ngân sách vừa và nhỏ</li>
+        <li>Thu hồi vốn nhanh, vận hành đơn giản</li>
+        <li>Tối ưu cho khu vực đông người qua lại</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Vì sao chọn Demo Tea</div>
+    <h2>Lợi thế thương hiệu</h2>
+  </div>
+  <div class="grid-4">
+    <div class="adv-card"><div class="icon">1</div><h4>Thương hiệu uy tín</h4><p>Hệ thống hàng nghìn cửa hàng quốc tế</p></div>
+    <div class="adv-card"><div class="icon">2</div><h4>Nguyên liệu chính hãng</h4><p>Công thức độc quyền, chất lượng đồng nhất</p></div>
+    <div class="adv-card"><div class="icon">3</div><h4>Dịch vụ tận tâm</h4><p>Đào tạo &amp; hỗ trợ vận hành xuyên suốt</p></div>
+    <div class="adv-card"><div class="icon">4</div><h4>Quy trình chuẩn hoá</h4><p>Vận hành theo tiêu chuẩn thống nhất</p></div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Quy trình</div>
+    <h2>8 bước hợp tác</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="dot">1</div><p>Liên hệ</p></div>
+    <div class="step"><div class="dot">2</div><p>Cung cấp thông tin</p></div>
+    <div class="step"><div class="dot">3</div><p>Tư vấn</p></div>
+    <div class="step"><div class="dot">4</div><p>Khảo sát mặt bằng</p></div>
+    <div class="step"><div class="dot">5</div><p>Đàm phán</p></div>
+    <div class="step"><div class="dot">6</div><p>Ký hợp đồng</p></div>
+    <div class="step"><div class="dot">7</div><p>Thi công</p></div>
+    <div class="step"><div class="dot">8</div><p>Hỗ trợ vận hành</p></div>
+  </div>
+
+  <div class="form-card">
+    <h3>Đăng ký nhượng quyền</h3>
+    <div class="field"><label>Họ tên *</label><input placeholder="Nguyễn Văn A" /></div>
+    <div class="field"><label>Số điện thoại *</label><input placeholder="09xxxxxxxx" /></div>
+    <div class="field"><label>Email</label><input placeholder="email@vidu.com" /></div>
+    <div class="field"><label>Địa chỉ dự kiến</label><input placeholder="Tỉnh/thành phố" /></div>
+    <div class="field"><label>Ghi chú</label><textarea rows="3" placeholder="Ngân sách, mong muốn hợp tác..."></textarea></div>
+    <div class="btn-primary">Gửi đăng ký</div>
+  </div>
+</div>
+</body>
+</html>

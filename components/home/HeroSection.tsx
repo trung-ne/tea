@@ -7,33 +7,28 @@ import { CharReveal } from "@/components/shared/CharReveal";
 import { DURATION, EASING } from "@/lib/animations";
 import { MiniCup } from "@/components/shared/ProductCard";
 
-/** Hero chia chéo xanh đậm/xanh nhạt, lấy cảm hứng bố cục banner "ANY TIME IS TEA TIME" của
- * nguồn tham chiếu — không dùng lại ảnh/mascot gốc, thay bằng cốc vẽ CSS + khối núi trừu tượng. */
+/** Hero: panel xanh đậm bên trái (chữ) + nền SÁNG (kem) bên phải — cố tình không tô xanh toàn bộ
+ * hero để tránh "đặc màu", đồng thời dùng cốc nhiều tông màu (hồng/cam/vàng/kem/xanh) thay cho
+ * 1 màu xanh, mô phỏng hiệu ứng "nhiều ly trà nhiều màu" của nguồn tham chiếu mà không dùng lại
+ * ảnh/mascot gốc. */
 export function HeroSection() {
   return (
-    <section className="relative min-h-[480px] overflow-hidden bg-brand-primary-light">
+    <section className="relative min-h-[480px] overflow-hidden bg-brand-cream">
       <div
         className="absolute inset-0 bg-brand-primary-dark"
         style={{ clipPath: "polygon(0 0, 46% 0, 32% 100%, 0 100%)" }}
       />
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "linear-gradient(160deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%)",
-          clipPath: "polygon(46% 0, 100% 0, 100% 100%, 32% 100%)",
-        }}
-      />
       <div className="absolute inset-y-0 left-[30%] right-0 z-0">
         <span
-          className="absolute bottom-0 left-0 h-full w-[55%] bg-white/10"
+          className="absolute bottom-0 left-0 h-full w-[55%] bg-brand-primary-light/15"
           style={{ clipPath: "polygon(0 100%, 38% 15%, 70% 100%)" }}
         />
         <span
-          className="absolute bottom-0 left-[20%] h-[78%] w-[50%] bg-white/15"
+          className="absolute bottom-0 left-[20%] h-[78%] w-[50%] bg-brand-primary-light/20"
           style={{ clipPath: "polygon(0 100%, 45% 0, 100% 100%)" }}
         />
         <span
-          className="absolute bottom-0 left-[55%] h-[60%] w-[45%] bg-white/10"
+          className="absolute bottom-0 left-[55%] h-[60%] w-[45%] bg-brand-primary-light/15"
           style={{ clipPath: "polygon(0 100%, 50% 10%, 100% 100%)" }}
         />
       </div>
@@ -84,9 +79,12 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        <div className="flex flex-1 items-end justify-center gap-6">
-          <MiniCup size={92} />
-          <MiniCup size={112} />
+        <div className="flex flex-1 items-end justify-center gap-5">
+          <MiniCup size={78} tone="pink" />
+          <MiniCup size={104} tone="orange" />
+          <MiniCup size={118} tone="yellow" />
+          <MiniCup size={96} tone="cream" />
+          <MiniCup size={70} tone="green" />
         </div>
       </div>
     </section>

@@ -1,0 +1,266 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link "DT Demo Tea" [ref=f7e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e5]: DT
+        - text: Demo Tea
+      - navigation [ref=f7e6]:
+        - link "Trang chủ" [ref=f7e7] [cursor=pointer]:
+          - /url: /
+        - link "Về chúng tôi" [ref=f7e8] [cursor=pointer]:
+          - /url: /ve-chung-toi
+        - generic [ref=f7e9]: Sản phẩm ▾
+        - generic [ref=f7e10]: Tin tức ▾
+        - link "Hệ thống cửa hàng" [ref=f7e11] [cursor=pointer]:
+          - /url: /he-thong-cua-hang
+        - link "Nhượng quyền" [ref=f7e12] [cursor=pointer]:
+          - /url: /nhuong-quyen
+        - link "Liên hệ" [ref=f7e13] [cursor=pointer]:
+          - /url: /lien-he
+      - link "1900 000 000" [ref=f7e15] [cursor=pointer]:
+        - /url: tel:1900000000
+  - main [ref=f7e18]:
+    - generic [ref=f7e26]:
+      - generic [ref=f7e27]:
+        - generic [ref=f7e28]: DT
+        - text: DEMO TEA
+      - paragraph [ref=f7e29]: Nhượng quyền trà sữa
+      - heading "A n y t i m e i s T e a t i m e" [level=1] [ref=f7e30]:
+        - generic [ref=f7e31]: A
+        - generic [ref=f7e33]: "n"
+        - generic [ref=f7e35]: "y"
+        - generic [ref=f7e37]: t
+        - generic [ref=f7e39]: i
+        - generic [ref=f7e41]: m
+        - generic [ref=f7e43]: e
+        - generic [ref=f7e47]: i
+        - generic [ref=f7e49]: s
+        - generic [ref=f7e53]: T
+        - generic [ref=f7e55]: e
+        - generic [ref=f7e57]: a
+        - generic [ref=f7e59]: t
+        - generic [ref=f7e61]: i
+        - generic [ref=f7e63]: m
+        - generic [ref=f7e65]: e
+      - paragraph [ref=f7e67]: Demo Tea mang đến trải nghiệm trà sữa độc quyền công thức, đồng hành cùng 60+ cửa hàng trên toàn quốc.
+      - generic [ref=f7e68]:
+        - link "Xem menu" [ref=f7e69] [cursor=pointer]:
+          - /url: /san-pham
+        - link "Đăng ký nhượng quyền" [ref=f7e70] [cursor=pointer]:
+          - /url: /nhuong-quyen
+    - generic [ref=f7e83]:
+      - generic [ref=f7e84]: Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime
+      - generic [ref=f7e85]: Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime • Demo Tea — Anytime is Teatime
+    - generic [ref=f7e86]:
+      - generic [ref=f7e87]:
+        - paragraph [ref=f7e88]: Trải nghiệm
+        - heading "Điều làm nên Demo Tea" [level=2] [ref=f7e89]
+      - generic [ref=f7e90]:
+        - generic [ref=f7e92]:
+          - generic [ref=f7e97]:
+            - heading "Hương trà thượng hạng" [level=3] [ref=f7e98]
+            - paragraph [ref=f7e99]: Trà nguyên chất tuyển chọn, ướp hương tự nhiên.
+          - generic [ref=f7e104]:
+            - heading "Dịch vụ tận tâm" [level=3] [ref=f7e105]
+            - paragraph [ref=f7e106]: Đội ngũ pha chế chuẩn hoá tại mọi cửa hàng.
+          - generic [ref=f7e111]:
+            - heading "Trân châu handmade mỗi ngày" [level=3] [ref=f7e112]
+            - paragraph [ref=f7e113]: Nấu mới liên tục trong ngày, không để tủ lạnh lâu.
+          - generic [ref=f7e118]:
+            - heading "Trà sữa vàng óng đặc trưng" [level=3] [ref=f7e119]
+            - paragraph [ref=f7e120]: Công thức trà sữa nướng signature làm nên tên tuổi.
+        - button "Xem trước" [ref=f7e121]
+        - button "Xem tiếp" [ref=f7e124]
+    - generic [ref=f7e128]:
+      - paragraph [ref=f7e132]: Trà sữa nướng
+      - paragraph [ref=f7e136]: Hồng trà sữa
+      - paragraph [ref=f7e140]: Trà Ô Long kem cheese
+      - paragraph [ref=f7e144]: Trà đào cam sả
+      - paragraph [ref=f7e145]: Cuộn tiếp để xem menu đầy đủ →
+    - paragraph [ref=f7e150]: Mỗi ly trà là một khoảnh khắc nghỉ ngơi đúng nghĩa.
+    - generic [ref=f7e152]:
+      - paragraph [ref=f7e154]: Câu chuyện thương hiệu
+      - heading "V ì s a o D e m o T e a r a đ ờ i" [level=2] [ref=f7e155]:
+        - generic [ref=f7e156]: V
+        - generic [ref=f7e158]: ì
+        - generic [ref=f7e162]: s
+        - generic [ref=f7e164]: a
+        - generic [ref=f7e166]: o
+        - generic [ref=f7e170]: D
+        - generic [ref=f7e172]: e
+        - generic [ref=f7e174]: m
+        - generic [ref=f7e176]: o
+        - generic [ref=f7e180]: T
+        - generic [ref=f7e182]: e
+        - generic [ref=f7e184]: a
+        - generic [ref=f7e188]: r
+        - generic [ref=f7e190]: a
+        - generic [ref=f7e194]: đ
+        - generic [ref=f7e196]: ờ
+        - generic [ref=f7e198]: i
+      - paragraph [ref=f7e201]: "Bắt đầu từ một công thức trà sữa đơn giản, Demo Tea theo đuổi triết lý: mỗi ly trà là một khoảnh khắc nghỉ ngơi đúng nghĩa — bất kể đó là mấy giờ."
+      - link "Tìm hiểu thêm" [ref=f7e203] [cursor=pointer]:
+        - /url: /ve-chung-toi
+    - generic [ref=f7e207]:
+      - paragraph [ref=f7e208]: Về chúng tôi
+      - heading "Thương hiệu trà sữa chính hãng" [level=2] [ref=f7e209]
+      - paragraph [ref=f7e210]: Demo Tea mang đến trải nghiệm thức uống độc đáo, công thức riêng biệt, cùng dịch vụ khách hàng tận tâm tại mọi cửa hàng.
+      - link "Xem thêm" [ref=f7e211] [cursor=pointer]:
+        - /url: /ve-chung-toi
+    - generic [ref=f7e212]:
+      - generic [ref=f7e213]:
+        - paragraph [ref=f7e214]: Menu
+        - heading "Sản phẩm nổi bật" [level=2] [ref=f7e215]
+        - paragraph [ref=f7e216]: Những thức uống được yêu thích nhất.
+      - generic [ref=f7e217]:
+        - link [ref=f7e219] [cursor=pointer]:
+          - /url: /san-pham/tra-sua-nuong
+          - generic [ref=f7e223]:
+            - paragraph [ref=f7e224]: Trà sữa nướng
+            - paragraph [ref=f7e225]: 36.000đ
+        - link [ref=f7e227] [cursor=pointer]:
+          - /url: /san-pham/hong-tra-sua
+          - generic [ref=f7e231]:
+            - paragraph [ref=f7e232]: Hồng trà sữa
+            - paragraph [ref=f7e233]: 32.000đ
+        - link [ref=f7e235] [cursor=pointer]:
+          - /url: /san-pham/tra-olong-kem-cheese
+          - generic [ref=f7e239]:
+            - paragraph [ref=f7e240]: Trà Ô Long kem cheese
+            - paragraph [ref=f7e241]: 41.000đ
+        - link [ref=f7e243] [cursor=pointer]:
+          - /url: /san-pham/tra-dao-cam-sa
+          - generic [ref=f7e247]:
+            - paragraph [ref=f7e248]: Trà đào cam sả
+            - paragraph [ref=f7e249]: 36.000đ
+      - link "Xem toàn bộ menu" [ref=f7e251] [cursor=pointer]:
+        - /url: /san-pham
+    - generic [ref=f7e258]:
+      - generic [ref=f7e259]:
+        - paragraph [ref=f7e260]: Quy trình
+        - heading "Từ nguyên liệu đến ly trà hoàn chỉnh" [level=2] [ref=f7e261]
+      - generic [ref=f7e262]:
+        - generic [ref=f7e263]:
+          - paragraph [ref=f7e264]: 100% nguyên liệu tuyển chọn
+          - paragraph [ref=f7e265]: Trà, sữa và trái cây được kiểm định trước khi đưa vào chế biến.
+        - generic [ref=f7e266]:
+          - paragraph [ref=f7e267]: Công thức độc quyền
+          - paragraph [ref=f7e268]: Mỗi món trong menu là công thức riêng, không pha trộn đại trà.
+        - generic [ref=f7e269]:
+          - paragraph [ref=f7e270]: Quy trình pha chế chuẩn hoá
+          - paragraph [ref=f7e271]: Đồng nhất hương vị tại mọi cửa hàng trên toàn quốc.
+    - generic [ref=f7e273]:
+      - generic [ref=f7e274]:
+        - paragraph [ref=f7e275]: Không gian
+        - heading "Hệ thống cửa hàng" [level=2] [ref=f7e276]
+      - generic [ref=f7e291]:
+        - generic [ref=f7e292]:
+          - paragraph [ref=f7e293]: 60+
+          - paragraph [ref=f7e294]: Cửa hàng toàn quốc
+        - generic [ref=f7e295]:
+          - paragraph [ref=f7e296]: "63"
+          - paragraph [ref=f7e297]: Tỉnh thành
+        - generic [ref=f7e298]:
+          - paragraph [ref=f7e299]: "2019"
+          - paragraph [ref=f7e300]: Năm thành lập
+      - link "Xem hệ thống cửa hàng" [ref=f7e302] [cursor=pointer]:
+        - /url: /he-thong-cua-hang
+    - generic [ref=f7e303]:
+      - generic [ref=f7e304]:
+        - paragraph [ref=f7e305]: Blog
+        - heading "Tin tức mới nhất" [level=2] [ref=f7e306]
+      - generic [ref=f7e307]:
+        - link [ref=f7e309] [cursor=pointer]:
+          - /url: /tin-tuc/demo-tea-ra-mat-bo-nhan-dien-moi
+          - generic [ref=f7e311]:
+            - paragraph [ref=f7e312]: Tin Demo Tea
+            - paragraph [ref=f7e313]: Demo Tea chính thức ra mắt bộ nhận diện thương hiệu mới
+            - paragraph [ref=f7e314]: 20/7/2026
+        - link [ref=f7e316] [cursor=pointer]:
+          - /url: /tin-tuc/le-cong-bo-chinh-sach-nhuong-quyen-2026
+          - generic [ref=f7e318]:
+            - paragraph [ref=f7e319]: Tin Nhượng quyền
+            - paragraph [ref=f7e320]: Lễ công bố chính sách nhượng quyền 2026 của Demo Tea
+            - paragraph [ref=f7e321]: 18/7/2026
+        - link [ref=f7e323] [cursor=pointer]:
+          - /url: /tin-tuc/ra-mat-dong-tra-olong-moi
+          - generic [ref=f7e325]:
+            - paragraph [ref=f7e326]: Sản phẩm
+            - paragraph [ref=f7e327]: Ra mắt dòng trà Ô Long mới tại Demo Tea
+            - paragraph [ref=f7e328]: 15/7/2026
+        - link [ref=f7e330] [cursor=pointer]:
+          - /url: /tin-tuc/mua-1-tang-1-thu-ba-hang-tuan
+          - generic [ref=f7e332]:
+            - paragraph [ref=f7e333]: Ưu đãi - khuyến mãi
+            - paragraph [ref=f7e334]: Mua 1 tặng 1 mỗi thứ Ba hàng tuần
+            - paragraph [ref=f7e335]: 10/7/2026
+    - generic [ref=f7e337]:
+      - generic [ref=f7e338]:
+        - heading "Cùng hợp tác phát triển với Demo Tea" [level=2] [ref=f7e339]
+        - paragraph [ref=f7e340]: Mô hình nhượng quyền linh hoạt, hỗ trợ toàn diện từ setup đến vận hành.
+      - link "Đăng ký nhượng quyền" [ref=f7e341] [cursor=pointer]:
+        - /url: /nhuong-quyen
+  - contentinfo [ref=f7e342]:
+    - generic [ref=f7e343]:
+      - generic [ref=f7e344]:
+        - heading "Demo Tea" [level=4] [ref=f7e345]
+        - paragraph [ref=f7e346]: Tầng 8, Toà nhà ABC, 139 Cầu Giấy, Hà Nội
+        - paragraph [ref=f7e347]: "Hotline: 1900 000 000"
+        - paragraph [ref=f7e348]: "Email: hello@demotea.vn"
+        - paragraph [ref=f7e349]: "Giờ làm việc: 8:30 - 18:00, Thứ 2 - Thứ 7"
+      - generic [ref=f7e350]:
+        - heading "Liên kết nhanh" [level=4] [ref=f7e351]
+        - list [ref=f7e352]:
+          - listitem [ref=f7e353]:
+            - link "Về chúng tôi" [ref=f7e354] [cursor=pointer]:
+              - /url: /ve-chung-toi
+          - listitem [ref=f7e355]:
+            - link "Hệ thống cửa hàng" [ref=f7e356] [cursor=pointer]:
+              - /url: /he-thong-cua-hang
+          - listitem [ref=f7e357]:
+            - link "Nhượng quyền" [ref=f7e358] [cursor=pointer]:
+              - /url: /nhuong-quyen
+          - listitem [ref=f7e359]:
+            - link "Tin tức" [ref=f7e360] [cursor=pointer]:
+              - /url: /tin-tuc
+          - listitem [ref=f7e361]:
+            - link "Liên hệ" [ref=f7e362] [cursor=pointer]:
+              - /url: /lien-he
+      - generic [ref=f7e363]:
+        - heading "Sản phẩm" [level=4] [ref=f7e364]
+        - list [ref=f7e365]:
+          - listitem [ref=f7e366]:
+            - link "Sản Phẩm Nổi Bật" [ref=f7e367] [cursor=pointer]:
+              - /url: /san-pham/danh-muc/san-pham-noi-bat
+          - listitem [ref=f7e368]:
+            - link "Trà Sữa Đậm Vị" [ref=f7e369] [cursor=pointer]:
+              - /url: /san-pham/danh-muc/tra-sua-dam-vi
+          - listitem [ref=f7e370]:
+            - link "Trà Sữa Healthy" [ref=f7e371] [cursor=pointer]:
+              - /url: /san-pham/danh-muc/tra-sua-healthy
+          - listitem [ref=f7e372]:
+            - link "Trà Kem Cheese" [ref=f7e373] [cursor=pointer]:
+              - /url: /san-pham/danh-muc/tra-kem-cheese
+          - listitem [ref=f7e374]:
+            - link "Trà Trái Cây" [ref=f7e375] [cursor=pointer]:
+              - /url: /san-pham/danh-muc/tra-trai-cay
+      - generic [ref=f7e376]:
+        - heading "Kết nối" [level=4] [ref=f7e377]
+        - generic [ref=f7e378]:
+          - generic [ref=f7e379]: FB
+          - generic [ref=f7e380]: YT
+          - generic [ref=f7e381]: IG
+          - generic [ref=f7e382]: TT
+          - generic [ref=f7e383]: Za
+        - paragraph [ref=f7e384]: “Anytime is Teatime”
+    - generic [ref=f7e385]: © 2019–2026 Demo Tea. All rights reserved.
+  - generic [ref=f7e386]:
+    - link "Gọi hotline" [ref=f7e387] [cursor=pointer]:
+      - /url: tel:1900000000
+    - link "Chat Zalo" [ref=f7e390] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=f7e391]: Zalo
+    - link "Chat Messenger" [ref=f7e392] [cursor=pointer]:
+      - /url: "#"
+  - button "Open Next.js Dev Tools" [ref=f7e400] [cursor=pointer]

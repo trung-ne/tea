@@ -48,6 +48,18 @@ Dự án dùng **Next.js 16 + React 19 + Tailwind v4** — khác nhiều so vớ
 - Tôn trọng `prefers-reduced-motion`: animation là tăng trải nghiệm, không được chặn nội dung
   hiển thị nếu JS/motion lỗi hoặc user tắt animation.
 
+### Framer Motion vs GSAP — dùng đúng công cụ cho đúng việc
+- **Framer Motion**: mặc định cho mọi animation viewport-reveal, stagger, fade/slide, hover/tap
+  (AnimatedSection, CharReveal, StaggerContainer/Item, ImageReveal/ParallaxImageReveal...).
+- **GSAP + ScrollTrigger**: CHỈ dùng cho hiệu ứng cuộn kiểu `pin` (ghim section khi cuộn, ví dụ
+  pinned horizontal-scroll) hoặc `scrub` gắn trực tiếp vào % cuộn (zoom-on-scroll, sprite-frame
+  scrub) — đây là 2 tính năng GSAP ScrollTrigger dựng sẵn, ép làm bằng Framer Motion sẽ tốn công
+  và kém mượt hơn. Xem `components/home/ScrollShowcase.tsx` (tham khảo kỹ thuật thật từ
+  koithe.com: `pin` + `scrub: true` cho horizontal scroll, `scale` scrub cho zoom reveal).
+- Component dùng GSAP luôn: `"use client"`, gọi `gsap.registerPlugin(ScrollTrigger)` ở module
+  scope (không phải trong effect), dùng `gsap.context()` trong `useEffect` và `ctx.revert()` khi
+  cleanup để tránh leak ScrollTrigger giữa các lần re-render/Fast Refresh.
+
 ## Hệ thống thương hiệu động (bắt buộc)
 - Một file cấu hình duy nhất: `config/brand.ts` export object `BRAND` (tên, tagline, hotline,
   email, địa chỉ, giờ làm việc, social links, logo path, số liệu nổi bật...).

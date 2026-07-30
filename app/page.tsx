@@ -1,4 +1,8 @@
+import { BRAND } from "@/config/brand";
 import { HeroSection } from "@/components/home/HeroSection";
+import { Marquee } from "@/components/shared/Marquee";
+import { FeatureCarousel } from "@/components/home/FeatureCarousel";
+import { ScrollShowcase } from "@/components/home/ScrollShowcase";
 import { OriginSection } from "@/components/home/OriginSection";
 import { AboutTeaser } from "@/components/home/AboutTeaser";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
@@ -11,6 +15,9 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <Marquee text={`${BRAND.name} — ${BRAND.tagline}`} />
+      <FeatureCarousel />
+      <ScrollShowcase />
       <OriginSection />
       <AboutTeaser />
       <FeaturedProducts />

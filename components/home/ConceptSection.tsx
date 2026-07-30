@@ -1,4 +1,5 @@
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { ParallaxBlock } from "@/components/shared/ParallaxBlock";
 import { StaggerContainer } from "@/components/shared/StaggerContainer";
 import { StaggerItem } from "@/components/shared/StaggerItem";
 
@@ -14,7 +15,9 @@ export function ConceptSection() {
     <section className="bg-brand-cream py-16">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-6 md:flex-row">
         <AnimatedSection direction="left" className="flex-1">
-          <div className="h-72 rounded-2xl bg-gradient-to-br from-brand-primary-light to-brand-primary" />
+          <ParallaxBlock className="h-72 rounded-2xl" offset={36}>
+            <div className="h-[140%] w-full bg-gradient-to-br from-brand-primary-light to-brand-primary" />
+          </ParallaxBlock>
         </AnimatedSection>
         <div className="flex-1">
           <AnimatedSection direction="right">

@@ -1,0 +1,231 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]: YUZU
+  - banner:
+    - link "YUZU TEA — home" [ref=f5e7] [cursor=pointer]:
+      - /url: /
+      - img "YUZU TEA" [ref=f5e8]
+    - generic:
+      - generic: HOME
+      - generic: "01"
+    - button "Open menu" [ref=f5e13]
+  - generic:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: HOME
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: ABOUT
+      - link:
+        - /url: /ourtea
+        - generic: "03"
+        - generic: OUR TEA
+      - link:
+        - /url: /menu
+        - generic: "04"
+        - generic: MENU
+      - link:
+        - /url: /news
+        - generic: "05"
+        - generic: NEWS
+      - link:
+        - /url: /store
+        - generic: "06"
+        - generic: STORE
+      - link:
+        - /url: /recruit
+        - generic: "07"
+        - generic: RECRUIT
+      - link:
+        - /url: /contact
+        - generic: "08"
+        - generic: CONTACT
+      - generic:
+        - button: EN
+        - button: VI
+  - main [ref=f5e18]:
+    - generic [ref=f5e19]:
+      - generic [ref=f5e20]:
+        - generic [ref=f5e26]:
+          - generic [ref=f5e27]: BREWED
+          - generic [ref=f5e28]: SLOW
+          - generic [ref=f5e29]: POURED
+          - generic [ref=f5e30]: WITH
+          - generic [ref=f5e31]: CARE
+          - generic [ref=f5e32]: YUZUEST.2026
+        - generic [ref=f5e34]: SCROLL
+      - generic [ref=f5e80]:
+        - generic [ref=f5e82]:
+          - generic [ref=f5e83]: "01"
+          - generic [ref=f5e87]: "02"
+          - generic [ref=f5e91]: "03"
+          - generic [ref=f5e95]: "04"
+        - generic [ref=f5e114]:
+          - generic [ref=f5e116]:
+            - text: SOURCING
+            - heading "One garden at a time" [level=3] [ref=f5e117]
+            - paragraph [ref=f5e118]: Leaves come from single-estate gardens we visit each harvest. No blending across seasons, no filler grades.
+          - generic [ref=f5e120]:
+            - text: ROASTING
+            - heading "Charcoal, not shortcuts" [level=3] [ref=f5e121]
+            - paragraph [ref=f5e122]: Oolong and hojicha are roasted over charcoal in small batches, cooled overnight, then rested a full week.
+          - generic [ref=f5e124]:
+            - text: BREWING
+            - heading "Timed to the minute" [level=3] [ref=f5e125]
+            - paragraph [ref=f5e126]: Every base is brewed to a fixed temperature and discarded after four hours. Nothing is held past its window.
+          - generic [ref=f5e128]:
+            - text: SERVING
+            - heading "Built in front of you" [level=3] [ref=f5e129]
+            - paragraph [ref=f5e130]: Pearls are rolled twice a day, foam is whipped per cup, and sweetness is set by you, not by a default.
+        - generic [ref=f5e146]:
+          - generic [ref=f5e147]: "04"
+          - generic [ref=f5e151]: "03"
+          - generic [ref=f5e155]: "02"
+          - generic [ref=f5e159]: "01"
+      - generic [ref=f5e164]:
+        - generic [ref=f5e165]:
+          - generic [ref=f5e166]: OURRECOMMENDATION
+          - heading "Brown Sugar Pearl Jasmine Green Peach Oolong" [level=2] [ref=f5e167]:
+            - generic [ref=f5e168]: Brown Sugar Pearl
+            - generic [ref=f5e169]: Jasmine Green
+            - generic [ref=f5e170]: Peach Oolong
+          - paragraph [ref=f5e171]: Three pours the counter keeps coming back to. Each one is brewed to order — tell us how sweet, and how cold.
+        - generic [ref=f5e172]:
+          - img "Brown Sugar Pearl" [ref=f5e176]
+          - img "Jasmine Green" [ref=f5e178]
+          - img "Peach Oolong" [ref=f5e180]
+      - generic [ref=f5e181]:
+        - generic [ref=f5e182]:
+          - heading "DRINK" [level=2] [ref=f5e184]
+          - paragraph [ref=f5e185]: Eight on the permanent list. Seasonal pours rotate beside them.
+        - generic [ref=f5e188]:
+          - article [ref=f5e189]:
+            - img "Brown Sugar Pearl" [ref=f5e192]
+            - generic [ref=f5e193]:
+              - generic [ref=f5e194]: "01"
+              - generic [ref=f5e195]:
+                - heading "Brown Sugar Pearl" [level=3] [ref=f5e196]
+                - paragraph [ref=f5e197]: Cane sugar, fresh milk, hand-rolled pearls
+          - article [ref=f5e198]:
+            - img "Jasmine Green" [ref=f5e201]
+            - generic [ref=f5e202]:
+              - generic [ref=f5e203]: "02"
+              - generic [ref=f5e204]:
+                - heading "Jasmine Green" [level=3] [ref=f5e205]
+                - paragraph [ref=f5e206]: Six-hour cold brew, no sweetener
+          - article [ref=f5e207]:
+            - img "Peach Oolong" [ref=f5e210]
+            - generic [ref=f5e211]:
+              - generic [ref=f5e212]: "03"
+              - generic [ref=f5e213]:
+                - heading "Peach Oolong" [level=3] [ref=f5e214]
+                - paragraph [ref=f5e215]: Charcoal-roasted oolong, white peach
+          - article [ref=f5e216]:
+            - img "Lychee Rose" [ref=f5e219]
+            - generic [ref=f5e220]:
+              - generic [ref=f5e221]: "04"
+              - generic [ref=f5e222]:
+                - heading "Lychee Rose" [level=3] [ref=f5e223]
+                - paragraph [ref=f5e224]: Rose petals, lychee, sparkling finish
+          - article [ref=f5e225]:
+            - img "Golden Milk Tea" [ref=f5e228]
+            - generic [ref=f5e229]:
+              - generic [ref=f5e230]: "05"
+              - generic [ref=f5e231]:
+                - heading "Golden Milk Tea" [level=3] [ref=f5e232]
+                - paragraph [ref=f5e233]: Assam base, condensed milk, sea salt foam
+          - article [ref=f5e234]:
+            - img "Blue Pea Lemon" [ref=f5e237]
+            - generic [ref=f5e238]:
+              - generic [ref=f5e239]: "06"
+              - generic [ref=f5e240]:
+                - heading "Blue Pea Lemon" [level=3] [ref=f5e241]
+                - paragraph [ref=f5e242]: Butterfly pea flower, citrus, mint
+          - article [ref=f5e243]:
+            - img "Hojicha Latte" [ref=f5e246]
+            - generic [ref=f5e247]:
+              - generic [ref=f5e248]: "07"
+              - generic [ref=f5e249]:
+                - heading "Hojicha Latte" [level=3] [ref=f5e250]
+                - paragraph [ref=f5e251]: Deep-roasted stems, oat milk
+          - article [ref=f5e252]:
+            - img "Matcha Yuzu" [ref=f5e255]
+            - generic [ref=f5e256]:
+              - generic [ref=f5e257]: "08"
+              - generic [ref=f5e258]:
+                - heading "Matcha Yuzu" [level=3] [ref=f5e259]
+                - paragraph [ref=f5e260]: Ceremonial matcha, yuzu peel
+          - link "FULL MENU" [ref=f5e262] [cursor=pointer]:
+            - /url: /menu
+            - text: FULLMENU
+      - generic [ref=f5e263]:
+        - heading "NEWS" [level=2] [ref=f5e265]
+        - generic [ref=f5e268]:
+          - article [ref=f5e269]:
+            - link "SEASONAL 2026-05-12 Spring harvest arrives in every store This year's first-flush jasmine is in, and it is only pouring while the batch lasts. READ MORE →" [ref=f5e270] [cursor=pointer]:
+              - /url: /news#spring-harvest
+              - generic [ref=f5e273]:
+                - generic [ref=f5e274]:
+                  - generic [ref=f5e275]: SEASONAL
+                  - time [ref=f5e276]: 2026-05-12
+                - heading "Spring harvest arrives in every store" [level=3] [ref=f5e277]
+                - paragraph [ref=f5e278]: This year's first-flush jasmine is in, and it is only pouring while the batch lasts.
+                - generic [ref=f5e279]: READ MORE →
+          - article [ref=f5e280]:
+            - link "OPENING 2026-04-02 Riverside store now open daily Our tenth location opens with a dedicated cold-brew bar and an open roasting window. READ MORE →" [ref=f5e281] [cursor=pointer]:
+              - /url: /news#new-store-riverside
+              - generic [ref=f5e284]:
+                - generic [ref=f5e285]:
+                  - generic [ref=f5e286]: OPENING
+                  - time [ref=f5e287]: 2026-04-02
+                - heading "Riverside store now open daily" [level=3] [ref=f5e288]
+                - paragraph [ref=f5e289]: Our tenth location opens with a dedicated cold-brew bar and an open roasting window.
+                - generic [ref=f5e290]: READ MORE →
+          - article [ref=f5e291]:
+            - link "STUDIO 2026-02-18 A cup that holds heat an hour longer Eighteen months of prototyping later, the new double-wall cup ships to every store. READ MORE →" [ref=f5e292] [cursor=pointer]:
+              - /url: /news#cup-redesign
+              - generic [ref=f5e295]:
+                - generic [ref=f5e296]:
+                  - generic [ref=f5e297]: STUDIO
+                  - time [ref=f5e298]: 2026-02-18
+                - heading "A cup that holds heat an hour longer" [level=3] [ref=f5e299]
+                - paragraph [ref=f5e300]: Eighteen months of prototyping later, the new double-wall cup ships to every store.
+                - generic [ref=f5e301]: READ MORE →
+        - generic [ref=f5e302]:
+          - 'button "Go to slide 1: Spring harvest arrives in every store" [ref=f5e303]'
+          - 'button "Go to slide 2: Riverside store now open daily" [ref=f5e304]'
+          - 'button "Go to slide 3: A cup that holds heat an hour longer" [ref=f5e305]'
+    - generic:
+      - link "MENU" [ref=f5e306] [cursor=pointer]:
+        - /url: /menu
+      - link "STORE" [ref=f5e307] [cursor=pointer]:
+        - /url: /store
+  - contentinfo [ref=f5e308]:
+    - button [ref=f5e309]
+    - generic [ref=f5e313]:
+      - generic [ref=f5e314]:
+        - img "YUZU TEA" [ref=f5e315]
+        - paragraph [ref=f5e320]: Brewed slow, poured with care
+      - navigation [ref=f5e321]:
+        - link "HOME" [ref=f5e322] [cursor=pointer]:
+          - /url: /
+        - link "ABOUT" [ref=f5e323] [cursor=pointer]:
+          - /url: /about
+        - link "OUR TEA" [ref=f5e324] [cursor=pointer]:
+          - /url: /ourtea
+        - link "MENU" [ref=f5e325] [cursor=pointer]:
+          - /url: /menu
+      - navigation [ref=f5e326]:
+        - link "NEWS" [ref=f5e327] [cursor=pointer]:
+          - /url: /news
+        - link "STORE" [ref=f5e328] [cursor=pointer]:
+          - /url: /store
+        - link "RECRUIT" [ref=f5e329] [cursor=pointer]:
+          - /url: /recruit
+        - link "CONTACT" [ref=f5e330] [cursor=pointer]:
+          - /url: /contact
+    - paragraph [ref=f5e331]: © YUZU TEA — placeholder brand for a layout study
+  - button "Open Next.js Dev Tools" [ref=f5e337] [cursor=pointer]
+  - alert [ref=f5e341]

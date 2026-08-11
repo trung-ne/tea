@@ -187,7 +187,7 @@ Dùng chung cho `products`, `news_articles`, `stores`, `product_categories`.
 - [ ] `.gitignore` thêm `.storage/`
 - [ ] `getStore()` **không** xuất hiện ở module scope của bất cứ file nào
 - [ ] `npm run dev` (không `netlify dev`) → upload chạy được qua adapter filesystem, **không throw**
-- [ ] Upload file 5MB → báo lỗi tiếng Việt phía client, không gửi request
+- [ ] Upload file > 4MB (4.194.305 byte) → báo lỗi tiếng Việt phía client, không gửi request
 - [ ] Upload `.svg` hoặc `.pdf` → bị chặn (415)
 - [ ] `curl -X POST /api/admin/upload` khi chưa login → bị chặn
 - [ ] Ảnh hiện trên trang public qua `next/image`, **không** cần thêm `images.remotePatterns`

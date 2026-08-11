@@ -118,12 +118,19 @@ grep -rn "z.string().email()\|z.string().uuid()" app components lib
 - [ ] Mọi text hiển thị cho người dùng là **tiếng Việt** (kể cả message lỗi)
 - [ ] Không `TODO`/`FIXME` mới mà không nói cho người dùng biết
 
-## 5. Bám plan
+## 5. Bám plan + Detail Design
 
 - [ ] Thay đổi này **khớp** với `.claude/plans/demo-tea-admin/`?
 - [ ] Nếu **lệch khỏi plan** → phải **sửa file plan tương ứng** trong cùng commit, và nói rõ cho người
       dùng biết đã lệch chỗ nào, vì sao. Đừng để plan và code nói 2 chuyện khác nhau.
 - [ ] Nếu định thêm dependency mới ngoài danh sách trong `00-tong-quan.md` → **hỏi trước**
+- [ ] Nếu đã dùng skill `code-from-dd` trước khi code (bắt buộc cho hạng mục có DD) → đối chiếu lại
+      từng mã mục (`UI`/`VAL`/`FLW`/`ERR`/`SEC`/`DB`/`CAC`/`SEO`) trong **cả bộ FE+API+BE** với code vừa
+      viết. Lệch mục nào → sửa code cho khớp, hoặc sửa DD (bump version) nếu DD sai/lỗi thời — **không
+      được** để code và DD nói khác nhau
+  - **Không có DD** mà lẽ ra phải có (màn hình mới/API mới/đổi schema/đổi luồng/đổi phân quyền) →
+    dừng lại, viết bộ DD bằng skill `detail-design` trước khi báo hoàn thành
+- [ ] Nếu đã có test case ở `test-case/` cho hạng mục này → chạy lại, cập nhật ma trận truy vết
 - [ ] `PROGRESS.md` đã tick những gì vừa xong
 - [ ] Nếu phát hiện hạn chế/gotcha mới → thêm vào `08-rui-ro-va-follow-up.md`
 

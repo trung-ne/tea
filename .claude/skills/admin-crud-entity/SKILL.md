@@ -7,6 +7,11 @@ description: Use when building or changing anything inside the Demo Tea admin ar
 
 Đọc `.claude/plans/demo-tea-admin/04-admin-crud.md` (và `03-auth.md` nếu đụng auth) trước khi bắt đầu.
 
+**Trước khi code màn hình/entity nào — dùng skill `code-from-dd`**, nó tự tìm bộ DD (FE+API+BE) và test
+case tương ứng. Bộ có sẵn: sản phẩm (`DD-ADM-001-FE` + `DD-API-001` + `DD-BE-001`), khuyến mãi
+(`DD-ADM-002-FE` + `DD-API-002` + `DD-BE-002`). Code phải khớp **từng mã mục**, không tự suy diễn lại
+validate/luồng/cache. Chưa có DD cho entity mới → dùng skill `detail-design` viết bộ 3 trước.
+
 ## 5 quy tắc BẤT BIẾN của mọi Server Action
 
 Vi phạm bất kỳ điều nào là **bug bảo mật hoặc bug dữ liệu**, không phải vấn đề style.

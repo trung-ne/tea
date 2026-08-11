@@ -16,10 +16,12 @@ Không bước nào để repo ở trạng thái không build được. Mỗi b�
 | 8 | Auth: `lib/auth/*`, `proxy.ts`, `/admin/login`, dashboard stub, `serverActions.allowedOrigins` | Login được, `/admin` được bảo vệ |
 | 9 | shadcn add + `components/admin/*` + `/admin/tai-khoan` | Form nhỏ nhất, validate cả pattern schema→action→toast |
 | 10 | `lib/storage/*` + `/api/admin/upload` + `/api/media/[...key]` + `ImageField` | Làm **trước** CRUD entity đầu tiên vì mọi form entity đều dùng |
-| 11 | CRUD từng entity (kèm `ImageField` + soft delete), **1 entity/commit** | news-cat → product-cat → faq-cat → faqs → stores → products → news |
+| 11 | CRUD từng entity (kèm `ImageField` + soft delete), **1 entity/commit, 7 entity** | news-cat → product-cat → faq-cat → faqs → stores → **khuyến mãi** → **products+variants** (phức tạp nhất) → news |
 | 12 | `/api/leads` + `public/__forms.html` + refactor 4 form + `FranchiseForm` + `/admin/lien-he` | Lead được lưu |
 | 13 | `/hoi-dap` + block FAQ trên `/nhuong-quyen` | |
+| 13.5 | `/khuyen-mai` + `/khuyen-mai/[slug]` + `PromotionStrip` trang chủ + badge trên card/detail sản phẩm | |
 | 14 | SEO (12 bước con — xem `06-seo.md`) | |
+| 15 | Go-live — xem `09-go-live.md` | Site chạy trên domain thật |
 
 **Deploy Netlify sớm, ngay sau bước 8** (không đợi làm xong hết). Xem "Verify sau deploy đầu tiên" bên
 dưới — có 1 giả định về caching cần xác nhận **trước khi** build tiếp 6 màn CRUD dựa trên nó.
@@ -61,9 +63,30 @@ npm run lint
 - [ ] Xoá 1 sản phẩm → mất khỏi `/san-pham` và list admin, nhưng row còn trong `db:studio` với `deleted_at`
 - [ ] Tạo lại sản phẩm cùng tên → ra slug `-2` (slug cũ vẫn chiếm chỗ — **đúng như thiết kế**)
 
+### Sản phẩm nhiều giá / variant (`01` mục 2.1, `04`)
+- [ ] Sản phẩm 1 giá (không size) → card hiện `18.000đ`, không hiện nhãn size
+- [ ] Sản phẩm 2 giá (L/XL) → card hiện `26.000 – 32.000đ`; detail hiện bảng đủ 2 size
+- [ ] Xoá 1 variant trong form admin, còn lại 1 variant → lưu được, card đổi từ khoảng giá về 1 giá
+- [ ] Xoá **hết** variant (còn 0) → form chặn lưu, message `Cần ít nhất 1 mức giá`
+- [ ] 2 variant cùng `sizeLabel` → form chặn lưu, message `Size bị trùng`
+- [ ] Xoá product có variant → variant con bị xoá theo (test `onDelete: "cascade"` — **ngoại lệ đã biết**,
+      không phải bug)
+- [ ] Sửa giá 1 size → reload trang public thấy giá mới ngay (`revalidateProducts()`)
+
+### Khuyến mãi (`01` mục 2.2, `04`)
+- [ ] Tạo khuyến mãi `show_on_home = true` → hiện ở `PromotionStrip` trang chủ
+- [ ] Tạo khuyến mãi `show_on_products = true` → badge hiện trên `ProductCard` + product detail
+- [ ] `endsAt` = ngày hôm qua → khuyến mãi **không** hiện public (dù `published = true`), **còn** hiện
+      trong list admin với trạng thái `Đã kết thúc`
+- [ ] `startsAt` = ngày mai → chưa hiện public, list admin hiện `Chưa bắt đầu`
+- [ ] Không nhập `startsAt`/`endsAt` → hiện vĩnh viễn (không giới hạn thời gian)
+- [ ] Sửa 1 khuyến mãi → kiểm **cả 3 nơi** đổi: trang chủ, `/khuyen-mai`, badge sản phẩm (test
+      `revalidatePromotions()` — hàm revalidate lan rộng nhất)
+- [ ] `endsAt` < `startsAt` → form chặn lưu, message `Ngày kết thúc phải sau ngày bắt đầu`
+
 ### Upload ảnh (`04b`)
 - [ ] `npm run dev` (**không** `netlify dev`) → upload chạy qua adapter filesystem, **không throw**
-- [ ] Chọn file 5MB → báo lỗi tiếng Việt phía client, **không** gửi request
+- [ ] Chọn file > 4MB (4.194.305 byte) → báo lỗi tiếng Việt phía client, **không** gửi request
 - [ ] Chọn `.svg` / `.pdf` → bị chặn (415)
 - [ ] `curl -X POST /api/admin/upload` chưa login → bị chặn
 - [ ] Ảnh hiện trên trang public qua `next/image`, **không** cần thêm `images.remotePatterns`
@@ -81,11 +104,18 @@ npm run lint
 - [ ] Grep: **không** `<form>` React nào có `data-netlify`/`netlify-honeypot`
 
 ### SEO (`06`)
-- [ ] `/sitemap.xml` có đủ route tĩnh + product + category + news, **không** có URL query-string
-- [ ] `/robots.txt` disallow `/admin`, `/api/`, `/__forms.html` + có dòng sitemap
-- [ ] View source 1 product detail → có JSON-LD Product + BreadcrumbList, `priceCurrency: "VND"`
+- [ ] `/sitemap.xml` có đủ route tĩnh + product + category + news + `/khuyen-mai` + promotion slug
+      (chỉ khuyến mãi `active`), **không** có URL query-string
+- [ ] `/robots.txt` disallow `/admin`, `/api/leads`, `/api/admin`, `/__forms.html` + có dòng sitemap.
+      **KHÔNG** disallow `/api/` toàn bộ (phải cho crawl `/api/media/...` để ảnh lên Google Images)
+- [ ] `curl -i https://<domain>/api/media/<key-anh-that>` không bị chặn bởi robots (kiểm bằng
+      [Google Rich Results Test](https://search.google.com/test/rich-results) hoặc robots.txt tester)
+- [ ] View source 1 product detail → có JSON-LD Product; **1 giá** → `Offer`; **≥2 giá (L/XL)** →
+      `AggregateOffer` với `lowPrice`/`highPrice`, `priceCurrency: "VND"`
 - [ ] View source 1 news detail → có NewsArticle với `datePublished`
 - [ ] `/hoi-dap` có FAQPage; `/nhuong-quyen` có Accordion FAQ **nhưng KHÔNG** có FAQPage
+- [ ] `/khuyen-mai` có `ItemList` JSON-LD, mỗi khuyến mãi là 1 `Offer` — **không** `FAQPage` hay
+      `SpecialAnnouncement` bịa đặt
 - [ ] JSON-LD Organization **không** có `sameAs: ["#"]`
 - [ ] Mọi page có `description` (view source `<meta name="description">`)
 - [ ] Slug không tồn tại → trang 404 brand-styled, title "Không tìm thấy trang", `noindex`
@@ -117,6 +147,10 @@ Kiểm cả breakpoint mobile (site gốc nhiều user mobile).
       (test vấn đề `next/og` trên Netlify — xem `08` mục #15)
 - [ ] `curl -I` route OG → `Content-Type: image/png`
 - [ ] Submit sitemap lên Search Console
+
+> Đây là deploy preview/staging đầu tiên để xác nhận giả định kỹ thuật. Khi toàn bộ 15 bước xong và
+> sẵn sàng đưa site thật ra cho khách dùng (domain riêng, Neon production, Netlify Forms bật thật) →
+> làm theo **`09-go-live.md`**, không lặp lại các bước ở trên.
 
 ## Checklist trước mỗi commit
 

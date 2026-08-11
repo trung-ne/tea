@@ -9,6 +9,13 @@
 | **Truy vết** | Plan: `<file>.md` mục `<X>` |
 | **Trạng thái** | Draft / Reviewed / Approved |
 
+## Liên kết bộ 3 *(bắt buộc nếu API này phục vụ 1 màn hình cụ thể)*
+| Tầng | File |
+|---|---|
+| FE | `doc/DD-<VÙNG>-<NNN>-FE-<ten>.md` — hiển thị lỗi/loading, sự kiện người dùng |
+| **API (file này)** | Request/response contract, validate, luồng xử lý, bảo mật |
+| BE | `doc/DD-BE-<NNN>-<ten>.md` — chi tiết SQL/Drizzle, cache tag, ràng buộc dữ liệu |
+
 ## 0. Open Question
 | # | Câu hỏi | Người chốt | Ảnh hưởng |
 |---|---|---|---|
@@ -102,22 +109,21 @@ sequenceDiagram
 > Ví dụ `/api/leads`: **ghi DB trước**, POST Netlify sau và từ **browser** — đảo thứ tự sẽ gửi email
 > cho lead không tồn tại trong DB; POST từ server sẽ bị Akismet đánh spam.
 
-## 5. Truy cập DB — `DB`
+## 5. Truy cập DB — tham chiếu, không lặp lại
 
-| Mã | Bảng | Thao tác | Điều kiện | Index dùng tới |
-|---|---|---|---|---|
-| DB01 | | SELECT / INSERT / UPDATE | | |
+> Chi tiết SQL/Drizizzle, JOIN, index, số round-trip, cache tag và toàn bộ `revalidatePath` liệt kê ở
+> **`DD-BE-<NNN>`**. Mục này chỉ ghi **API gọi hàm BE nào**, không mô tả lại logic bên trong.
 
-- Số round-trip HTTP tới Neon: `<số>` *(mỗi query = 1 round-trip)*
-- Có JOIN thay vì N+1? Có / Không áp dụng
+| Mã | Action/route gọi | Hàm BE tương ứng | File |
+|---|---|---|---|
+| | `createXxxAction` | `insertXxx()` / `db.batch([...])` | xem `DD-BE-<NNN>-DB1x` |
 
-## 6. Cache & revalidation — `CAC`
+## 6. Cache & revalidation — tham chiếu
 
 | Mã | Nội dung |
 |---|---|
 | CAC01 | Endpoint này có làm dữ liệu public cũ đi? Có / Không |
-| CAC02 | Gọi `revalidateXxx()` nào |
-| CAC03 | Route public bị ảnh hưởng |
+| CAC02 | Gọi `revalidateXxx()` — **định nghĩa đầy đủ ở `DD-BE-<NNN>-CAC*`**, ở đây chỉ nêu tên hàm |
 
 ## 7. Bảo mật — `SEC`
 

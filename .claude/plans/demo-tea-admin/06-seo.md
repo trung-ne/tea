@@ -97,6 +97,7 @@ Tất cả sinh từ `BRAND` và số liệu thật, **không hard-code tên bra
 | `/nhuong-quyen` | `"Nhượng quyền"` | Hai mô hình đầu tư linh hoạt, quy trình hợp tác {FRANCHISE_STEPS.length} bước và hỗ trợ vận hành toàn diện. Đăng ký nhận tư vấn hôm nay. |
 | `/lien-he` | `"Liên hệ"` | Hotline {hotline}, email {email}. Giờ làm việc: {workingHours}. |
 | `/hoi-dap` | `"Hỏi đáp"` | Giải đáp các câu hỏi thường gặp về sản phẩm, hệ thống cửa hàng, chi phí và điều kiện nhượng quyền. |
+| `/khuyen-mai` *(mới)* | `"Khuyến mãi"` | Cập nhật các chương trình ưu đãi, khuyến mãi đang áp dụng tại hệ thống cửa hàng. |
 
 Kết quả mỗi page chỉ còn:
 ```ts
@@ -113,9 +114,16 @@ export const metadata = buildMetadata({
 // /san-pham/[slug]
 const product = await getProductBySlug(slug);
 if (!product) return { title: "Không tìm thấy sản phẩm", robots: { index: false, follow: false } };
+// product.price KHÔNG còn tồn tại (đổi sang product_variants, xem 01-db-schema.md mục 2.1) —
+// dùng priceFrom/priceTo đã aggregate sẵn ở query layer.
+const priceText = product.priceFrom == null
+  ? ""
+  : product.priceFrom === product.priceTo
+    ? ` Giá ${product.priceFrom.toLocaleString("vi-VN")}đ`
+    : ` Giá từ ${product.priceFrom.toLocaleString("vi-VN")}đ`;
 return buildMetadata({
   title: product.name,
-  description: `${product.shortDescription} Giá ${product.price.toLocaleString("vi-VN")}đ tại ${BRAND.name}.`,
+  description: `${product.shortDescription}${priceText} tại ${BRAND.name}.`,
   path: `/san-pham/${product.slug}`,
 });
 
@@ -165,7 +173,8 @@ export function JsonLd<T extends Thing>({ data }: { data: WithContext<T> }) {
 | **Organization** | root layout (1 lần, site-wide) | `@id: ORG_ID`, name, url, `logo` → tạm dùng `absoluteUrl("/opengraph-image")` (chưa có file logo thật), description, `foundingDate`, email, `telephone`, `address` (PostalAddress + `addressCountry: "VN"`), `contactPoint`. **`sameAs`: filter bỏ `"#"`** — hiện toàn bộ `BRAND.social` là `"#"`, emit `sameAs: ["#","#"]` là markup invalid trong Search Console. Rỗng thì **bỏ hẳn** field |
 | **WebSite** | root layout | `@id: WEBSITE_ID`, url, name, `inLanguage: "vi-VN"`, `publisher: { "@id": ORG_ID }`. **Bỏ `potentialAction`/SearchAction** — site không có trang tìm kiếm; khai sitelinks searchbox trỏ vào URL 404 tệ hơn là không khai |
 | **BreadcrumbList** | **sinh trong `Breadcrumb.tsx`** | Xem §6.1 |
-| **Product** | product detail | name, description, `category: categoryName`, `brand`, url, `offers` (price string, `priceCurrency: "VND"`, `availability: InStock`, `seller: {"@id": ORG_ID}`). **Bỏ `image`** thay vì trỏ placeholder. **KHÔNG bịa `aggregateRating`/`review`.** Lưu ý: Google không cho product rich result nếu không có image/review → đây là future-proofing, không phải thắng ngay |
+| **Product** | product detail | name, description, `category: categoryName`, `brand`, url. **Sản phẩm có nhiều mức giá (L/XL)** → dùng `offers: { "@type": "AggregateOffer", lowPrice, highPrice, offerCount: variants.length, priceCurrency: "VND", availability: InStock }` khi `variantCount > 1`; dùng `Offer` đơn (`price` string) khi `variantCount === 1`. **Bỏ `image`** thay vì trỏ placeholder. **KHÔNG bịa `aggregateRating`/`review`.** Lưu ý: Google không cho product rich result nếu không có image/review → đây là future-proofing, không phải thắng ngay |
+| **ItemList + Offer** *(khuyến mãi)* | `/khuyen-mai` | **KHÔNG dùng `FAQPage`/`SpecialAnnouncement` bịa đặt.** Mỗi khuyến mãi là 1 `Offer` với `name`, `description`, `validFrom: startsAt`, `validThrough: endsAt` (bỏ field nếu null), `seller: {"@id": ORG_ID}`. Trang danh sách bọc trong `ItemList` |
 | **NewsArticle** | news detail | `headline` (**≤110 ký tự, truncate phòng xa**), description, `datePublished` + `dateModified` (dùng `updated_at`), `author`/`publisher` = `{"@id": ORG_ID}`, `mainEntityOfPage`, `articleSection: categoryName`, `inLanguage: "vi-VN"`, `articleBody: content.join("\n\n")`. Chọn `NewsArticle` (không `BlogPosting`) vì 4 danh mục đều là announcement — cả 2 đều được Google chấp nhận, **không cần đắn đo** |
 | **FAQPage** | **CHỈ `/hoi-dap`** | Block FAQ trên `/nhuong-quyen` render Accordion **nhưng KHÔNG có JSON-LD**: 2 URL cùng khai FAQPage cho cùng bộ Q&A là tín hiệu duplicate structured data, Google chọn 1 cách tuỳ ý → không được gì mà thêm rủi ro. (Cũng nên biết: từ 2023 Google chỉ hiện FAQ rich result cho site y tế/chính phủ lớn → lợi ích SEO nhỏ; giá trị thật là nội dung on-page) |
 | **CafeOrCoffeeShop** | `/he-thong-cua-hang` | **1 `ItemList` chứa các node** (không phải 60 thẻ `<script>` rời — giữ HTML nhỏ). Xem §6.2 |
@@ -220,11 +229,12 @@ LocalBusiness markup thực sự có giá trị.
 
 ## 7. `app/sitemap.ts` + `app/robots.ts`
 
-Sitemap gồm: 8 route tĩnh + `/hoi-dap` + product categories (**bỏ `san-pham-noi-bat`**, khớp với
-`generateStaticParams`) + products + news. `lastModified` từ `updated_at`/`published_at`.
-`changeFrequency`/`priority`: home 1.0 weekly, `/san-pham` & `/nhuong-quyen` 0.9, `/he-thong-cua-hang` &
-`/tin-tuc` 0.8, `/ve-chung-toi` 0.7 monthly, `/hoi-dap` 0.6, `/lien-he` 0.5 yearly; product featured 0.8
-vs thường 0.6.
+Sitemap gồm: 8 route tĩnh + `/hoi-dap` + `/khuyen-mai` + product categories (**bỏ `san-pham-noi-bat`**,
+khớp với `generateStaticParams`) + products + news + **promotion slug** (chỉ khuyến mãi `active`, dùng
+`getAllPromotionSlugs()` — khuyến mãi đã hết hạn **không** vào sitemap). `lastModified` từ
+`updated_at`/`published_at`. `changeFrequency`/`priority`: home 1.0 weekly, `/san-pham` & `/nhuong-quyen`
+0.9, `/he-thong-cua-hang` & `/tin-tuc` & `/khuyen-mai` 0.8, `/ve-chung-toi` 0.7 monthly, `/hoi-dap` 0.6,
+`/lien-he` 0.5 yearly; product featured 0.8 vs thường 0.6.
 
 `sitemap.ts` "is a special Route Handler that is cached by default unless it uses a Request-time API"
 (docs) → không dùng request-time API, và nó dùng cùng `lib/queries/*` nên `revalidateTag` từ admin cũng
@@ -240,11 +250,21 @@ không đọc `searchParams` nên canonical của chúng tự trỏ về path tr
 // app/robots.ts
 if (!IS_INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };   // chặn deploy preview
 return {
-  rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/__forms.html"] },
+  rules: {
+    userAgent: "*",
+    allow: "/",
+    // KHÔNG disallow /api/ toàn bộ: /api/media/... phải crawl được để ảnh sản phẩm
+    // lên Google Images. Chỉ chặn 2 endpoint ghi dữ liệu.
+    disallow: ["/admin", "/api/leads", "/api/admin", "/__forms.html"],
+  },
   sitemap: absoluteUrl("/sitemap.xml"),
   host: absoluteUrl("/"),
 };
 ```
+⚠️ **Sai lầm dễ mắc**: `disallow: ["/api/"]` (chặn cả `/api/media/...`) sẽ ngăn Googlebot-Image crawl
+ảnh sản phẩm/tin tức phục vụ qua `/api/media/[...key]` → ảnh không lên Google Images. `/api/media` phải
+**cho phép** crawl (nó chỉ GET, không có gì bí mật) — chỉ chặn 2 endpoint ghi (`/api/leads`,
+`/api/admin`).
 > `MetadataRoute.Robots` **không có khái niệm `noindex`** — chỉ `allow`/`disallow` (đã kiểm docs).
 
 **3 lớp cho `/admin`** (robots.txt là crawl directive, **không** phải index directive — URL admin được

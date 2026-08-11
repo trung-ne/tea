@@ -22,7 +22,9 @@ trả gì. Test chỉ kiểm UI sẽ bỏ sót bug "hiện thành công nhưng k
 
 ## Format bảng test case (13 cột — không rút gọn)
 
-Lưu vào `docs/test/TC-<vùng>-<NNN>-<ten-ngan>.md`.
+Lưu vào `test-case/TC-<vùng>-<NNN>-<ten-ngan>.md`. Test case tham khảo sẵn có (đúng format, có ma trận
+truy vết 100%): `test-case/TC-DATA-001-schema-tong-the.md`, `test-case/TC-ADM-001-quan-ly-san-pham.md`,
+`test-case/TC-ADM-002-quan-ly-khuyen-mai.md`.
 
 | TC ID | DD ref | Loại | Mức | Ưu tiên | Precondition | Test data | Steps | Expected result | Actual | Status | Tester | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

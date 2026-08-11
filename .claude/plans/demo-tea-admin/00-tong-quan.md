@@ -13,8 +13,9 @@ Hai hệ quả nghiêm trọng:
 
 ## Mục tiêu
 
-1. DB thật (Neon Postgres) làm nguồn duy nhất cho tin tức / sản phẩm / cửa hàng / Q&A.
-2. Khu `/admin` phải đăng nhập (`proxy.ts` chặn), CRUD đầy đủ 5 nhóm nội dung, **upload được ảnh thật**.
+1. DB thật (Neon Postgres) làm nguồn duy nhất cho tin tức / sản phẩm / cửa hàng / Q&A / khuyến mãi.
+2. Khu `/admin` phải đăng nhập (`proxy.ts` chặn), CRUD đầy đủ 6 nhóm nội dung (thêm khuyến mãi so với
+   plan gốc), **upload được ảnh thật**, sản phẩm có **giá theo nhiều size** (L/XL).
 3. Form khách gửi → lưu DB **và** đẩy sang Netlify Forms để Netlify tự gửi email; có màn hình danh sách
    yêu cầu liên hệ trong admin.
 4. SEO đầy đủ: metadata/canonical/OG, sitemap, robots, JSON-LD, OG image, trang 404.
@@ -77,7 +78,9 @@ Sau rebrand chạy: `grep -rn "Demo Tea" app components lib data` → phải r�
 | Nguồn dữ liệu public | **DB là nguồn duy nhất**, ISR + cache tag, admin sửa → `revalidateTag`/`revalidatePath` |
 | Q&A | Entity `faqs` do admin quản lý + trang public mới `/hoi-dap` (Accordion) + block FAQ trên `/nhuong-quyen` |
 | Form nhượng quyền | **Tách `FranchiseForm` riêng** (tỉnh/thành, mô hình, ngân sách, diện tích) |
-| Phạm vi CRUD | Đúng 5 nhóm: products(+cat), news(+cat), stores, faqs(+cat), contact_submissions. `data/about.ts` và `data/franchise.ts` **giữ static** |
+| Phạm vi CRUD | **6 nhóm**: products(+cat, **+ variants nhiều size**), news(+cat), stores, faqs(+cat), **promotions**, contact_submissions. `data/about.ts` và `data/franchise.ts` **giữ static** |
+| Giá sản phẩm | **`product_variants`** — bảng riêng (không phải 2 cột), vì menu thật có 3 dạng giá khác nhau (L+XL / chỉ L / không size). Xem `01-db-schema.md` mục 2.1 |
+| Khuyến mãi | Entity **`promotions`** có CRUD đầy đủ + trang public `/khuyen-mai` — vì "MUA 5 TẶNG 1" và các chương trình đổi liên tục, không thể hard-code. Xem `01-db-schema.md` mục 2.2 |
 | Upload ảnh | **Netlify Blobs** qua storage adapter, có adapter filesystem cho local dev |
 | Xoá nội dung | **Soft delete** (`deleted_at`) cho 4 entity nội dung chính |
 | Backend | **Không tách riêng** — 1 Next.js app |

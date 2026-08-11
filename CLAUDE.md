@@ -56,26 +56,47 @@ Có skill riêng cho từng loại việc — dùng skill thay vì tự nhớ:
 
 | Skill | Dùng khi |
 |---|---|
-| `detail-design` | **Trước khi code**: viết/review thiết kế chi tiết (DD) cho màn hình, API, thay đổi schema |
+| `detail-design` | **Trước khi code**: viết/review DD — mỗi màn hình/tính năng ra **bộ 3 file FE+API+BE** (hoặc 1 file DATA cho schema thuần) |
+| `code-from-dd` | **Ngay trước và trong lúc code**: nạp bộ DD (FE/API/BE) + test case của tính năng, map mã mục sang vị trí code, bắt buộc code khớp DD |
 | `test-case` | Viết/review/chạy test case từ DD, lập ma trận truy vết, tính coverage |
 | `db-schema-change` | Sửa schema, query, migration, cache |
 | `admin-crud-entity` | Màn hình admin, Server Action, auth |
 | `lead-form` | Form khách, Netlify Forms, màn hình liên hệ |
 | `seo-metadata` | Metadata, JSON-LD, sitemap, thêm trang public |
 | `brand-page-builder` | Trang public, section, rebrand |
-| `pre-commit-check` | **Trước khi báo xong**: cổng chất lượng (type/lint + 10 grep invariant) |
+| `pre-commit-check` | **Trước khi báo xong**: cổng chất lượng (type/lint + 10 grep invariant + đối chiếu DD) |
 
 ### Luồng chuẩn cho 1 hạng mục công việc
 ```
-detail-design  →  (review DD)  →  code  →  test-case  →  pre-commit-check
+detail-design (viết bộ 3 FE/API/BE)  →  (review)  →  code-from-dd (nạp DD + TC)  →  code  →  test-case  →  pre-commit-check
 ```
 DD và test case lưu trong repo:
 ```
-docs/dd/DD-<VÙNG>-<NNN>-<ten-ngan>.md      vùng: PUB | ADM | API | DATA | INFRA
-docs/test/TC-<VÙNG>-<NNN>-<ten-ngan>.md
+doc/DD-<VÙNG>-<NNN>[-FE|API|BE]-<ten-ngan>.md   vùng: PUB | ADM | API | BE | DATA | INFRA
+test-case/TC-<VÙNG>-<NNN>-<ten-ngan>.md
 ```
-Việc nhỏ (sửa 1 dòng, đổi text) **không cần** DD. Việc cần DD: màn hình mới, API mới, thay đổi schema,
-thay đổi luồng xử lý, thay đổi phân quyền.
+**Mỗi màn hình/tính năng ra đúng 3 file** (FE + API + BE), cùng số `NNN`. Ngoại lệ: thay đổi schema
+thuần không gắn 1 màn hình cụ thể → 1 file `DD-DATA-<NNN>`. Việc nhỏ (sửa 1 dòng, đổi text) **không
+cần** DD.
+
+### ⚠️ BẮT BUỘC: dùng skill `code-from-dd` trước khi code bất cứ màn hình/API/schema nào
+Không tự grep tay rồi code — gọi skill `code-from-dd`, nó sẽ:
+1. Tìm bộ DD (FE+API+BE hoặc DATA) + TC cho tính năng
+2. Nếu thiếu 1 trong 3 → dừng, gọi `detail-design` bổ sung trước
+3. Map từng mã mục (`UI`/`VAL`/`FLW`/`ERR`/`SEC`/`DB`/`CAC`/`SEO`) sang đúng file code sẽ viết
+4. Lệch với DD khi code → **sửa DD trước** (bump version), không âm thầm code khác đi
+5. Code xong → chạy lại TC, ma trận truy vết phải 100%
+
+Bộ DD đã có sẵn (tham khảo trước khi đụng vào các entity này):
+- `doc/DD-DATA-001-schema-tong-the.md` — toàn bộ 11 bảng, đặc biệt `product_variants` (giá theo size)
+  và `promotions` (khuyến mãi động, có CRUD) · TC: `test-case/TC-DATA-001-schema-tong-the.md`
+- `doc/DD-ADM-001-FE-quan-ly-san-pham.md` + `doc/DD-API-001-san-pham-actions.md` +
+  `doc/DD-BE-001-san-pham-data.md` — màn quản lý sản phẩm, mẫu chuẩn cho form có mảng lồng
+  (`VariantRepeater`, submit JSON string, `db.batch()` thay transaction) ·
+  TC: `test-case/TC-ADM-001-quan-ly-san-pham.md`
+- `doc/DD-ADM-002-FE-quan-ly-khuyen-mai.md` + `doc/DD-API-002-khuyen-mai-actions.md` +
+  `doc/DD-BE-002-khuyen-mai-data.md` — màn quản lý khuyến mãi, mẫu chuẩn cho `revalidate*()` lan rộng
+  nhiều route cùng lúc · TC: `test-case/TC-ADM-002-quan-ly-khuyen-mai.md`
 
 ## Phiên bản Next.js đang dùng (quan trọng)
 Dự án dùng **Next.js 16.2.12 + React 19 + Tailwind v4** — khác nhiều so với Next.js đời cũ:
@@ -113,7 +134,9 @@ Route Handlers      → CHỈ 3 việc: /api/leads, /api/admin/upload, /api/medi
 proxy.ts            → chặn /admin/* + set X-Robots-Tag
 ```
 
-- **DB là nguồn duy nhất** cho products(+cat), news(+cat), stores, faqs(+cat), contact_submissions.
+- **DB là nguồn duy nhất** cho products(+cat, **+variants theo size**), news(+cat), stores, faqs(+cat),
+  **promotions**, contact_submissions. Sản phẩm **không có cột `price`** — giá nằm ở `product_variants`
+  (menu thật có món 1 giá, món 2 giá L/XL — xem `01-db-schema.md` mục 2.1).
 - **`data/about.ts` và `data/franchise.ts` giữ static** (brand copy, ít đổi) — quyết định có chủ đích.
 - Cache: `unstable_cache` + `revalidateTag`/`revalidatePath`. **KHÔNG bật `cacheComponents`/`"use cache"`**
   (Netlify chưa chắc hỗ trợ `cacheHandlers` — xem `01-db-schema.md`).

@@ -1,15 +1,22 @@
-# DD-<VÙNG>-<NNN> — <Tên màn hình>
+# DD-<VÙNG>-<NNN>-FE — <Tên màn hình> (Frontend)
 
 | | |
 |---|---|
-| **Mã DD** | DD-<VÙNG>-<NNN> |
-| **Loại** | Trang public / Màn hình admin (list / form / detail) |
+| **Mã DD** | DD-<VÙNG>-<NNN>-FE |
+| **Loại** | FE — Trang public / Màn hình admin (list / form / detail). Chỉ UI/component/state. |
 | **Route** | `/duong-dan` (ghi rõ nếu là route group `(public)` / `(protected)`) |
 | **Version** | 1.0 |
 | **Ngày** | YYYY-MM-DD |
 | **Người viết** | |
 | **Truy vết** | Plan: `.claude/plans/demo-tea-admin/<file>.md` mục `<X>` · PROGRESS bước `<N>` |
 | **Trạng thái** | Draft / Reviewed / Approved |
+
+## Liên kết bộ 3 *(bắt buộc)*
+| Tầng | File |
+|---|---|
+| **FE (file này)** | Chỉ UI/component/state/responsive. **Không** lặp bảng validate hay luồng server |
+| API | `doc/DD-API-<NNN>-<ten>.md` — validate (`VAL`), luồng (`FLW`), lỗi (`ERR`), bảo mật (`SEC`) |
+| BE | `doc/DD-BE-<NNN>-<ten>.md` — query/cache (`DB`, `CAC`) |
 
 ## Lịch sử sửa đổi
 | Ver | Ngày | Người | Nội dung |
@@ -89,89 +96,67 @@
 | Lỗi tải dữ liệu | |
 | Không tìm thấy (404) | |
 
-## 4. Dữ liệu vào / ra — `FLW`
+## 4. Dữ liệu vào / ra — trang nhận gì để render
+
+> Query đọc chi tiết (SQL/JOIN/cache) thuộc `DD-BE-<NNN>` — mục này chỉ ghi contract mà **page/component
+> FE nhận được**, để biết cần props/type gì.
 
 ### 4.1 `params` / `searchParams` *(Next 16: là `Promise`, phải `await`)*
 | Tên | Kiểu | Bắt buộc | Mặc định | Giá trị hợp lệ | Xử lý khi sai |
 |---|---|---|---|---|---|
 | | | | | | |
 
-### 4.2 Query đọc dữ liệu — `DB`
-| Mã | Hàm | File | Bảng / JOIN | Điều kiện WHERE | ORDER BY | LIMIT | Cache tag | revalidate |
-|---|---|---|---|---|---|---|---|---|
-| DB01 | | `lib/queries/*.ts` | | `published = true AND deleted_at IS NULL` | | | | 3600 |
+### 4.2 Props nhận từ server component
+| Component | Props | Kiểu (từ `types/*.ts`) | Nguồn (hàm BE nào) |
+|---|---|---|---|
+| | | | xem `DD-BE-<NNN>-DB0x` |
 
-> Query public **luôn** có `published = true` + `deleted_at IS NULL`.
-> List query **luôn JOIN sẵn** tên quan hệ (tránh N+1 — mỗi query Neon HTTP là 1 round-trip).
-
-### 4.3 Phân trang / lọc
-- PAGE_SIZE = `<số cụ thể>`
+### 4.3 Phân trang / lọc (phần hiển thị)
+- PAGE_SIZE hiển thị: `<số cụ thể>` *(logic cắt trang thật ở BE nếu dùng LIMIT/OFFSET)*
 - Lọc qua `searchParams` (không dùng client state)
-- Cắt trang ở JS hay LIMIT/OFFSET? → `<chọn + lý do>`
 
-## 5. Validate — `VAL`
+## 5. Validate — hiển thị lỗi (chi tiết rule xem `DD-API-<NNN>-VAL*`)
 
-| Mã | Field | Bắt buộc | Kiểu / độ dài | Rule | Message (nguyên văn tiếng Việt) | Enforce ở đâu |
-|---|---|---|---|---|---|---|
-| VAL01 | | | | | | client + server |
-
-- Schema zod đặt tại: `lib/validations/<entity>.ts` *(chỉ import `zod`, không import `lib/db`)*
-- zod v4: dùng `z.email()`, `z.uuid()`, `z.url()`
-- `FormData` → dùng `z.coerce.*` cho field số/boolean
-- Thứ tự validate: fail-fast hay gom hết lỗi? → `<chọn>`
-- **Giá trị biên** (để test BVA): `<liệt kê, vd: 4/5/6 ký tự cho min 5>`
-
-## 6. Hành vi & luồng xử lý — `FLW`
-
-| Mã | Bước | Điều kiện | Kết quả | Nếu fail |
+| Mã | Field | Hiển thị lỗi ở đâu trên UI | Màu/style | `role` |
 |---|---|---|---|---|
-| FLW01 | | | | |
+| *(tham chiếu)* VAL01 | | Dưới input tương ứng | `text-destructive` | `role="alert"` |
+
+- Form dùng RHF + `zodResolver` với schema từ `lib/validations/<entity>.ts` (schema **định nghĩa** ở
+  API DD, FE chỉ import dùng lại — không định nghĩa lại rule)
+- Toast lỗi chung (không gắn field cụ thể) dùng `sonner`
+
+## 6. Hành vi người dùng — sự kiện & điều hướng (luồng server chi tiết xem `DD-API-<NNN>-FLW*`)
+
+| Mã | Sự kiện người dùng | Gọi gì | UI phản hồi trong lúc chờ | Sau khi xong |
+|---|---|---|---|---|
+| UX01 | Bấm "Lưu" | `action` (Server Action tại `DD-API-<NNN>`) qua `useTransition` | Nút disable + spinner | Redirect (server làm) hoặc hiện lỗi field |
+| UX02 | Bấm "Xoá" | `DeleteConfirm` → action | `AlertDialog` xác nhận trước | Toast + refresh list |
 
 ```mermaid
 flowchart TD
-  A[Người dùng ...] --> B{...}
+  A[Người dùng bấm Lưu] --> B[disable nút, gọi action]
+  B --> C{action trả về lỗi field?}
+  C -->|Có| D[form.setError, bật lại nút]
+  C -->|Không, đã redirect| E[Server đã điều hướng]
 ```
 
-### 6.1 Mutation *(nếu màn này có ghi dữ liệu)*
-| Mã | Action | File | Thao tác DB | Idempotent | revalidate gọi hàm nào | Redirect tới |
-|---|---|---|---|---|---|---|
-| FLW10 | | `actions.ts` | INSERT / UPDATE / soft DELETE | | `revalidateXxx()` | |
-
-Thứ tự bắt buộc trong action:
-1. `await requireAdmin()`
-2. `safeParse` (validate lại ở server)
-3. thao tác DB trong `try/catch`
-4. `revalidateXxx()`
-5. `redirect()` — **ngoài** `try/catch`
-
-### 6.2 Soft delete
-- Xoá là `UPDATE ... SET deleted_at = now()`, **không** `DELETE`
-- Slug của record đã xoá **vẫn chiếm chỗ** unique → tạo lại cùng tên ra `-2`
-
-### 6.3 Slug *(nếu có)*
-- Sinh từ field: `<field>` qua `slugify()`
-- Trùng → `uniqueSlug()` thêm `-2`, `-3`…
+### 6.1 Slug *(nếu có — hiển thị UI, logic sinh slug xem BE)*
+- `SlugField` auto-fill từ field nào, dừng khi user tự sửa
 - Đổi slug record đã tồn tại → cảnh báo UI: `Đổi slug sẽ làm hỏng link cũ đã được index`
 
-## 7. Cache & revalidation — `CAC`
+## 7. Cache — ảnh hưởng tới UX loading (chi tiết tag/revalidate xem `DD-BE-<NNN>-CAC*`)
 
 | Mã | Nội dung |
 |---|---|
-| CAC01 | Route này là **static** (prerender) / **dynamic** (đọc `searchParams`) — `<chọn>` |
-| CAC02 | Cache tag đọc: `<CACHE_TAGS.x>` |
-| CAC03 | Mutation làm mới: `revalidateXxx()` → gồm `revalidateTag(...)` + `revalidatePath(...)` |
-| CAC04 | Màn/route khác bị ảnh hưởng: `<liệt kê>` |
+| CAC-FE01 | Route này là **static** (prerender) / **dynamic** (đọc `searchParams`) → ảnh hưởng có cần loading skeleton không |
+| CAC-FE02 | Sau mutation, trang list cần refresh bằng gì: `redirect()` (server tự làm) hay `router.refresh()` |
 
-> Đổi danh mục → phải `revalidatePath("/", "layout")` vì Header/Footer render danh mục ở **mọi** trang.
+## 8. Xử lý lỗi — hiển thị cho người dùng (mã lỗi + log xem `DD-API-<NNN>-ERR*`)
 
-## 8. Xử lý lỗi — `ERR`
-
-| Mã | Điều kiện | HTTP / hành vi | Message người dùng thấy (tiếng Việt) | Log |
-|---|---|---|---|---|
-| ERR01 | Không tìm thấy record | `notFound()` → 404 | *(trang 404 brand-styled)* | không |
-| ERR02 | DB lỗi / không kết nối | giữ nguyên form + toast | | `console.error(error)` — **không log payload** |
-| ERR03 | Xoá danh mục còn con | trả `ActionState.message` | `Không thể xoá danh mục đang có N bài viết` | không |
-| ERR04 | Chưa đăng nhập | redirect `/admin/login?next=<path>` | | không |
+| Mã | Điều kiện (tham chiếu ERR ở API) | Hiển thị trên FE |
+|---|---|---|
+| *(tham chiếu)* ERR01 | Không tìm thấy record | `notFound()` → trang 404 brand-styled |
+| *(tham chiếu)* ERR02 | DB lỗi | Toast `sonner` với message từ `ActionState.message` |
 
 ## 9. Ảnh — `UI`
 

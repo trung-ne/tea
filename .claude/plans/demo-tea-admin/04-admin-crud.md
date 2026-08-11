@@ -11,6 +11,7 @@
 | `/admin/san-pham` · `/moi` · `/[id]` | sản phẩm (+ filter theo danh mục & published) |
 | `/admin/danh-muc-san-pham` | danh mục sản phẩm |
 | `/admin/cua-hang` · `/moi` · `/[id]` | cửa hàng |
+| **`/admin/khuyen-mai` · `/moi` · `/[id]`** | **khuyến mãi** (entity thứ 6, có CRUD) |
 | `/admin/hoi-dap` · `/moi` · `/[id]` | FAQ |
 | `/admin/danh-muc-hoi-dap` | danh mục FAQ |
 | `/admin/lien-he` | danh sách yêu cầu liên hệ (filter `status` + `form_type`) |
@@ -62,6 +63,8 @@ npx shadcn@latest add form table sonner alert-dialog dropdown-menu checkbox swit
 | `ProvinceCombobox.tsx` | `"use client"`, `Popover`+`Command`, `options: string[]`, cho phép nhập giá trị mới |
 | `SubmitButton.tsx` | `"use client"`, `useFormStatus()`/`isPending` → disabled + `Loader2` spinner |
 | `ImageField.tsx` | xem `04b-upload-anh.md` |
+| **`VariantRepeater.tsx`** | `"use client"` — bảng động cho `product_variants`: mỗi dòng có `sizeLabel` (Input, để trống = không có size) + `price` (NumberField) + nút xoá; nút "Thêm mức giá". Dùng RHF `useFieldArray`. Ràng buộc: **≥1 dòng**, `sizeLabel` không trùng, `price ≥ 0`. Preset nhanh: nút "L + XL" tạo sẵn 2 dòng |
+| **`DateRangeField.tsx`** | `"use client"` — cặp `startsAt`/`endsAt` cho khuyến mãi; validate `endsAt >= startsAt`; để trống = không giới hạn thời gian |
 
 ## Slug
 
@@ -197,10 +200,57 @@ Admin list page **không cache** (phải thấy dữ liệu mới nhất) và m�
 → **Luôn JOIN trong list query**, không bao giờ N+1 (list 30 sản phẩm rồi lookup category từng dòng =
 31 round-trip).
 
+## Sản phẩm + variants — màn phức tạp nhất, làm riêng
+
+Form sản phẩm là màn duy nhất có **quan hệ 1-n phải lưu cùng lúc** (product + n variant).
+
+**Lưu variant: xoá hết rồi insert lại**, không diff từng dòng:
+```ts
+// trong updateProductAction, sau khi update product
+await db.delete(productVariants).where(eq(productVariants.productId, id));
+await db.insert(productVariants).values(v.variants.map((x, i) => ({
+  productId: id, sizeLabel: x.sizeLabel ?? "", price: x.price, sortOrder: i,
+})));
+```
+Lý do: variant không có ID nghiệp vụ, không được tham chiếu từ đâu, và ≤10 dòng → diff phức tạp hơn mà
+không lợi ích gì. ⚠️ Driver Neon HTTP **không có transaction** → dùng `db.batch([del, ins])` để 2 câu
+lệnh đi cùng 1 request, tránh trạng thái "đã xoá variant cũ mà chưa kịp insert mới".
+
+**Zod schema có mảng lồng**:
+```ts
+const variantSchema = z.object({
+  sizeLabel: z.string().trim().max(20).default(""),
+  price: z.coerce.number().int().min(0).max(100_000_000),
+});
+export const productFormSchema = z.object({
+  /* … */
+  variants: z.array(variantSchema)
+    .min(1, "Cần ít nhất 1 mức giá")
+    .max(10, "Tối đa 10 mức giá")
+    .refine((arr) => new Set(arr.map((x) => x.sizeLabel)).size === arr.length, {
+      message: "Size bị trùng", path: ["variants"],
+    }),
+});
+```
+⚠️ **Mảng lồng không đi qua `Object.fromEntries(formData)` được.** Form sản phẩm phải submit
+`variants` dạng JSON string trong 1 field ẩn, rồi server `JSON.parse` trước khi `safeParse` — hoặc
+dùng `formData.getAll()` với tên field kiểu `variants[0].price`. **Chọn cách JSON string**: đơn giản,
+ít chỗ sai, và `VariantRepeater` vốn giữ state dạng array rồi.
+
+## Khuyến mãi — lưu ý riêng
+
+- `revalidatePromotions()` phải làm mới **cả trang chủ, /khuyen-mai, và 3 route sản phẩm** (badge hiện
+  trên card + detail). Đây là hàm revalidate lan rộng nhất — xem `01-db-schema.md`.
+- Điều kiện "đang chạy" phụ thuộc `CURRENT_DATE` → khuyến mãi **tự hết hạn** mà không ai bấm gì. Nghĩa là
+  cache có thể hiển thị khuyến mãi hết hạn tối đa 1 giờ (`revalidate: 3600`). Chấp nhận; nếu cần chính
+  xác hơn thì hạ `revalidate` cho riêng query promotions.
+- List admin nên hiện cột trạng thái tính toán: `Đang chạy` / `Chưa bắt đầu` / `Đã kết thúc` / `Bản nháp`
+  — không chỉ hiện `published`.
+
 ## Thứ tự làm — 1 entity / 1 commit, dễ → khó
 
 1. news categories → 2. product categories → 3. faq categories → 4. faqs → 5. stores →
-6. products → 7. news
+6. **khuyến mãi** → 7. products (**+ variants, phức tạp nhất**) → 8. news
 
 Sau **mỗi** entity: mở trang public tương ứng, sửa 1 record trong admin, reload trang public → phải thấy
 đổi. Đây là test `revalidateTag` + `revalidatePath`, và là bug dễ xảy ra nhất.

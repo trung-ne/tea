@@ -8,6 +8,14 @@ description: Use when touching the database layer of Demo Tea — adding/alterin
 Đọc `.claude/plans/demo-tea-admin/01-db-schema.md` trước khi bắt đầu nếu chưa có trong context.
 Đó là source of truth; skill này là quy trình thực thi.
 
+**Đã có `doc/DD-DATA-001-schema-tong-the.md`** — bao trùm toàn bộ 11 bảng lần migrate đầu tiên
+(`product_variants` giá theo size, `promotions` khuyến mãi). Đọc trước khi sửa bất kỳ bảng nào trong
+đó. Query/mutation **riêng cho 1 màn hình cụ thể** đã có BE DD tách riêng: `doc/DD-BE-001-san-pham-data.md`
+(sản phẩm), `doc/DD-BE-002-khuyen-mai-data.md` (khuyến mãi) — sửa query cho các entity này thì đọc BE DD
+tương ứng, không chỉ đọc `DD-DATA-001`. Thêm bảng/cột mới ngoài các DD này → dùng skill `detail-design`
+viết DD mới (`data.md` cho schema thuần, hoặc bộ 3 FE/API/BE nếu gắn 1 màn hình) trước khi migrate.
+Trước khi code, dùng skill `code-from-dd` để nạp đúng bộ tài liệu.
+
 ## Trước khi sửa gì
 
 1. Đọc `lib/db/schema.ts` hiện tại — **đừng đoán tên cột**.

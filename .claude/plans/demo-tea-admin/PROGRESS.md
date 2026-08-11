@@ -18,12 +18,14 @@ Làm trước để không phải sửa 2 lần (seed data, OG image, JSON-LD đ
 - [ ] `npm run build` + xem lại toàn site bằng mắt (đổi từ xanh lá sang xanh dương là thay đổi lớn)
 - [ ] ⚠️ **Chốt với người dùng trước**: hex chính xác (hiện là ước lượng từ ảnh), file logo + mascot
 
-## Bước 0.5 — Chốt 3 gap schema từ menu thật `[ ]` ⚠️ TRƯỚC KHI MIGRATE
-Xem `08-rui-ro-va-follow-up.md` Phần B2. Sửa schema sau khi đã có dữ liệu tốn công hơn nhiều.
-- [ ] **#17 Giá 2 size (L/XL)** — chốt: 2 cột `price_l`/`price_xl`, hay bảng `product_variants`?
-      Ảnh hưởng: `types/product.ts`, `ProductCard`, seed, form admin, JSON-LD (`AggregateOffer`)
-- [ ] **#18 Tên tiếng Anh** — thêm `name_en` nullable?
-- [ ] **#19 Topping + badge "hot"** — `is_hot boolean`?
+## Bước 0.5 — Gap schema từ menu thật `[x]` ĐÃ CHỐT (xem `08-rui-ro-va-follow-up.md` Phần B2)
+- [x] **#17 Giá theo size** — bảng riêng **`product_variants`** (không phải 2 cột) vì menu thật có
+      3 dạng giá (L+XL / chỉ L / không size). `Product.price` bị xoá, thay bằng `priceFrom`/`priceTo`
+- [x] **#18 Tên tiếng Anh** — `products.name_en` nullable
+- [x] **#19 Topping + badge "hot"** — giá "Extra" = `product_variants.price`; `products.is_hot boolean`
+- [x] **#20 Khuyến mãi** — đổi ý so với lúc đầu: **entity `promotions` có CRUD** + trang `/khuyen-mai`
+      (ban đầu định để static, đổi vì tần suất thay đổi cao)
+- [x] **#21 Mã cơ sở cửa hàng** — `stores.code` nullable
 
 ## Bước 1 — Deps & config `[ ]`
 - [ ] `npm i drizzle-orm @neondatabase/serverless bcryptjs jose @netlify/blobs`
@@ -35,23 +37,29 @@ Xem `08-rui-ro-va-follow-up.md` Phần B2. Sửa schema sau khi đã có dữ li
 - [ ] Quyết định: xoá `pnpm-lock.yaml` + `pnpm-workspace.yaml`? (cần hỏi người dùng)
 
 ## Bước 2 — Schema `[ ]`
-- [ ] `lib/db/schema.ts` (9 bảng + 2 enum + relations + `deleted_at` cho 4 bảng)
+- [ ] `lib/db/schema.ts` (**11 bảng**: 9 gốc + `product_variants` + `promotions` — 2 enum + relations +
+      `deleted_at` cho **5** bảng nội dung, `onDelete:"cascade"` chỉ cho `product_variants`)
 - [ ] `lib/db/index.ts`
 - [ ] `npm run db:generate` → review file migration sinh ra
 - [ ] `npm run db:migrate` lên Neon
 
 ## Bước 3 — Seed `[ ]`
-- [ ] `scripts/seed-data/{products,news,stores,faqs}.ts` (copy từ `data/*.ts` + bộ FAQ khởi đầu)
-- [ ] `scripts/seed.ts` (upsert theo slug, join content bằng `\n\n`, skip `san-pham-noi-bat`)
+- [ ] `scripts/seed-data/{products,news,stores,faqs,promotions}.ts` (copy từ `data/*.ts` + bộ FAQ khởi
+      đầu + bộ khuyến mãi khởi đầu; **`products.ts` đổi cấu trúc**: `variants: [{sizeLabel, price}]`
+      thay vì `price: number` — lấy giá thật từ ảnh menu L/XL)
+- [ ] `scripts/seed.ts` (upsert theo slug; product → variant dùng xoá-hết-rồi-insert; join content bằng
+      `\n\n`; skip `san-pham-noi-bat`)
 - [ ] `scripts/seed-admin.ts`
 - [ ] `npm run db:seed` + `npm run db:seed:admin` → verify bằng `db:studio`
 
 ## Bước 4 — Data layer `[ ]`
-- [ ] `lib/cache-tags.ts`, `lib/cache.ts` (6 hàm revalidate)
+- [ ] `lib/cache-tags.ts`, `lib/cache.ts` (**7** hàm revalidate — thêm `revalidatePromotions()`)
 - [ ] `lib/content.ts` (`toParagraphs`), `lib/slugify.ts`, `lib/constants.ts` (`FEATURED_CATEGORY`)
 - [ ] `lib/db/helpers.ts` (`notDeleted`), `lib/db/slug.ts` (`uniqueSlug`)
-- [ ] `lib/queries/{products,news,stores,faqs}.ts` + `lib/queries/admin/*`
-- [ ] `types/faq.ts` + bổ sung type ở `types/{news,product,store}.ts`
+- [ ] `lib/queries/{products,news,stores,faqs,promotions}.ts` + `lib/queries/admin/*`
+      (`products.ts` mọi hàm phải aggregate `product_variants` — `MIN/MAX(price)` + `json_agg`)
+- [ ] `types/faq.ts`, `types/promotion.ts` + bổ sung type ở `types/{news,product,store}.ts`
+      (`Product` **không còn field `price`**, thêm `priceFrom`/`priceTo`/`variantCount`)
 - [ ] Smoke test bằng `scripts/check.ts` tạm rồi xoá
 
 ## Bước 5 — Tách route group `(public)` `[ ]` ⚠️ COMMIT RIÊNG
@@ -94,7 +102,8 @@ Xem `08-rui-ro-va-follow-up.md` Phần B2. Sửa schema sau khi đã có dữ li
 ## Bước 9 — Admin shared blocks `[ ]`
 - [ ] `npx shadcn add form table sonner alert-dialog dropdown-menu checkbox switch popover command skeleton`
 - [ ] `components/admin/`: `AdminShell`, `AdminSidebar`, `DataTable`, `RowActions`, `DeleteConfirm`,
-      `StatusBadge`, `FormShell`, `SubmitButton`, 5 field wrapper, `SlugField`, `ProvinceCombobox`
+      `StatusBadge`, `FormShell`, `SubmitButton`, 5 field wrapper, `SlugField`, `ProvinceCombobox`,
+      **`VariantRepeater`** (RHF `useFieldArray` cho giá theo size), **`DateRangeField`** (khuyến mãi)
 - [ ] `/admin/tai-khoan` (đổi mật khẩu) — form nhỏ nhất, validate cả pattern
 
 ## Bước 10 — Upload ảnh `[ ]`
@@ -104,15 +113,17 @@ Xem `08-rui-ro-va-follow-up.md` Phần B2. Sửa schema sau khi đã có dữ li
 - [ ] `components/admin/ImageField.tsx`
 - [ ] Checklist `04b-upload-anh.md`
 
-## Bước 11 — CRUD từng entity `[ ]` (1 entity/commit)
+## Bước 11 — CRUD từng entity `[ ]` (1 entity/commit, 7 entity)
 - [ ] news categories
 - [ ] product categories
 - [ ] faq categories
 - [ ] faqs
 - [ ] stores
-- [ ] products
+- [ ] **khuyến mãi** (`promotions` — mới, xem `04-admin-crud.md`)
+- [ ] products **+ variants** (phức tạp nhất — form có mảng lồng, xoá-hết-rồi-insert, `db.batch()`)
 - [ ] news
 - [ ] Sau **mỗi** entity: sửa 1 record → kiểm trang public đã cập nhật
+- [ ] Riêng khuyến mãi: kiểm cả 3 nơi hiển thị (trang chủ, badge sản phẩm, `/khuyen-mai`) đều cập nhật
 
 ## Bước 12 — Form khách & màn hình liên hệ `[ ]`
 - [ ] `public/__forms.html`
@@ -128,27 +139,40 @@ Xem `08-rui-ro-va-follow-up.md` Phần B2. Sửa schema sau khi đã có dữ li
 - [ ] `app/(public)/hoi-dap/page.tsx` (Accordion nhóm theo `faq_categories`)
 - [ ] Block FAQ trên `/nhuong-quyen` (dùng `show_on_franchise`, **không** JSON-LD)
 
+## Bước 13.5 — Trang khuyến mãi `[ ]`
+- [ ] `app/(public)/khuyen-mai/page.tsx` (list, `ItemList` JSON-LD)
+- [ ] `app/(public)/khuyen-mai/[slug]/page.tsx` (detail)
+- [ ] `components/home/PromotionStrip.tsx` (hiện trên trang chủ)
+- [ ] Badge khuyến mãi trên `ProductCard` + product detail (dùng `badge_text`)
+
 ## Bước 14 — SEO `[ ]`
 - [ ] `config/brand.ts` thêm `url`; `lib/seo.ts`
 - [ ] Root layout metadata + `viewport.themeColor`
-- [ ] `components/seo/JsonLd.tsx` + `lib/seo/schema.ts`
-- [ ] `app/{robots,sitemap,manifest}.ts`
+- [ ] `components/seo/JsonLd.tsx` + `lib/seo/schema.ts` (Product dùng `AggregateOffer` khi
+      `variantCount > 1`, `Offer` đơn khi = 1; khuyến mãi dùng `Offer` + `ItemList`, **không**
+      `FAQPage`/`SpecialAnnouncement`)
+- [ ] `app/{robots,sitemap,manifest}.ts` — **robots.ts chỉ disallow `/api/leads` + `/api/admin`, KHÔNG
+      disallow `/api/` toàn bộ** (phải cho crawl `/api/media/...` để ảnh lên Google Images)
 - [ ] `app/{not-found,error,global-error}.tsx`
-- [ ] `buildMetadata` cho 8 route tĩnh + `/hoi-dap`
-- [ ] `generateMetadata` 3 route dynamic
+- [ ] `buildMetadata` cho 8 route tĩnh + `/hoi-dap` + `/khuyen-mai`
+- [ ] `generateMetadata` 3 route dynamic (product dùng `priceFrom`/`priceTo`, **không** `product.price`)
 - [ ] `Breadcrumb.tsx` BreadcrumbList + `<ol>/<li>`
-- [ ] Product / NewsArticle / store ItemList / FAQPage JSON-LD
+- [ ] Product / NewsArticle / store ItemList / FAQPage / khuyến mãi JSON-LD
 - [ ] `app/opengraph-image.tsx` + `app/tin-tuc/[slug]/opengraph-image.tsx` + font `.ttf`
 - [ ] Header dropdown a11y + heading audit
 - [ ] Verify sau deploy (Rich Results, FB Debugger, Search Console)
+
+## Bước 15 — Go-live `[ ]`
+- [ ] Làm theo `09-go-live.md` đầy đủ (Neon production, domain, Netlify Forms bật thật, Search Console,
+      verify sau go-live, kế hoạch rollback)
 
 ---
 
 ## Đang block / cần người dùng cung cấp
 
 - [ ] **Hex màu chính xác** của Oolong Gia Gia — hiện là ước lượng từ ảnh menu/biển hiệu
-- [ ] **Cách xử lý giá 2 size L/XL** (gap #17) — chặn Bước 2
 - [ ] **Neon connection string** — cần tạo project trên neon.tech
+- [ ] **Giá thật đầy đủ từng size** cho toàn bộ menu (chỉ có 1 ảnh mẫu, cần seed data đầy đủ trước Bước 3)
 - [ ] **Logo + mascot** (giọt trà cyan) → `app/icon.png`, `app/apple-icon.png`, icon 192/512 cho
       manifest, `Organization.logo`, `BRAND.logo.mascot`
 - [ ] **Ảnh thật** cho sản phẩm/tin tức/cửa hàng (hiện toàn placeholder CSS)

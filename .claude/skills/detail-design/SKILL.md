@@ -25,25 +25,64 @@ câu đó chưa phải spec.
 **Quy tắc: không để `TBD` mà không có người chịu trách nhiệm + hạn.** Viết
 `TBD(người dùng chốt hex màu — chặn Bước 0)` chứ không viết `TBD`.
 
-## Chọn template
+## Bắt buộc: mỗi màn hình/tính năng = 3 file DD (FE / API / BE)
 
-| Đối tượng thiết kế | Template |
-|---|---|
-| Trang public, màn hình admin (list/form/detail) | `templates/screen.md` |
-| Route Handler (`/api/*`), Server Action | `templates/api.md` |
-| Thay đổi bảng / cột / query | `templates/data.md` |
+Không gộp chung 1 file "vừa UI vừa Server Action vừa query" nữa. Mỗi màn hình/tính năng có **CRUD hoặc
+luồng xử lý riêng** phải tách thành đúng 3 file, mỗi file 1 tầng, mỗi tầng 1 người có thể đọc mà không
+cần đọc 2 file kia để hiểu tầng của mình:
 
-Lưu vào: `docs/dd/<ma-dd>-<ten-ngan>.md` (vd `docs/dd/DD-ADM-005-quan-ly-tin-tuc.md`).
+| Tầng | Trả lời câu hỏi | Template | Vùng mã |
+|---|---|---|---|
+| **FE** | Người dùng thấy gì, bấm gì, component nào render | `templates/screen.md` — **chỉ giữ phần UI/component/state/responsive**, KHÔNG lặp lại bảng validate hay luồng server (trỏ sang file API bằng mã) | `DD-<PUB\|ADM>-<NNN>-FE-<ten>.md` |
+| **API** | Server Action/Route Handler nhận gì, trả gì, validate gì, luồng xử lý, bảo mật | `templates/api.md` | `DD-API-<NNN>-<ten>.md` |
+| **BE** | Query nào chạy, SQL/Drizzle logic gì, cache tag nào, ràng buộc nghiệp vụ ở tầng data | `templates/be.md` | `DD-BE-<NNN>-<ten>.md` |
+
+Ngoại lệ — **chỉ 2 trường hợp không cần bộ 3**:
+1. Thay đổi schema thuần tuý không gắn với 1 màn hình cụ thể (thêm cột dùng chung nhiều nơi) →
+   1 file `templates/data.md`, vùng `DD-DATA-<NNN>`. Đây là schema **gốc**, các BE DD của từng màn hình
+   phải trỏ ngược về nó cho phần cấu trúc bảng, không lặp lại.
+2. Việc quá nhỏ (sửa 1 dòng, đổi text, đổi 1 màu) — không cần DD nào cả.
+
+Lưu vào `doc/`. Ví dụ bộ 3 cho màn "Quản lý sản phẩm":
+```
+doc/DD-ADM-001-FE-quan-ly-san-pham.md
+doc/DD-API-001-san-pham-actions.md
+doc/DD-BE-001-san-pham-data.md
+```
+3 file này **cùng 1 số `NNN`** khi cùng thuộc 1 màn hình/tính năng — dễ tìm theo bộ.
+
+**Trước khi viết DD mới**: `grep -rl "<tên entity/màn hình>" doc/` — có thể đã có bộ 3, đọc và cập nhật
+(bump version cả 3) thay vì tạo trùng. Bộ mẫu tham khảo sẵn có, dùng làm format chuẩn:
+- `doc/DD-ADM-001-FE-quan-ly-san-pham.md` + `doc/DD-API-001-san-pham-actions.md` +
+  `doc/DD-BE-001-san-pham-data.md` — mẫu đầy đủ, có form mảng lồng (`VariantRepeater`)
+- `doc/DD-ADM-002-FE-quan-ly-khuyen-mai.md` + `doc/DD-API-002-khuyen-mai-actions.md` +
+  `doc/DD-BE-002-khuyen-mai-data.md` — mẫu có revalidate lan nhiều route
+- `doc/DD-DATA-001-schema-tong-the.md` — mẫu schema gốc dùng chung
 
 ## Quy ước mã DD
 
 ```
-DD-<vùng>-<số 3 chữ số>          vùng: PUB (public) | ADM (admin) | API | DATA | INFRA
-Mục trong DD:  <mã DD>-<loại><số>   loại: UI | VAL | ERR | FLW | DB | SEC | CAC | SEO | NFR
-Ví dụ:         DD-ADM-005-VAL03    → rule validate số 3 của màn quản lý tin tức
+DD-<vùng>-<số 3 chữ số>[-FE|API|BE]   vùng: PUB (public) | ADM (admin) | API | BE | DATA | INFRA
+Mục trong DD:  <mã DD>-<loại><số>      loại: UI | VAL | ERR | FLW | DB | SEC | CAC | SEO | NFR
+Ví dụ:         DD-ADM-005-FE-UI03      → thành phần UI số 3 của FE màn quản lý tin tức
+               DD-API-005-VAL02        → rule validate số 2 của API tương ứng
+               DD-BE-005-DB01          → query số 1 của BE tương ứng
 ```
-Mã mục là thứ test case truy vết tới. **Mọi rule validate, mọi error case, mọi bước xử lý đều phải có
-mã** — nếu không thì không thể lập traceability matrix.
+3 file cùng `NNN` (`005` ở ví dụ trên) là 1 bộ của cùng 1 màn hình. Mã mục là thứ test case truy vết
+tới. **Mọi rule validate, mọi error case, mọi bước xử lý đều phải có mã** — nếu không thì không thể
+lập traceability matrix.
+
+### Cách 3 file tham chiếu chéo nhau (bắt buộc, tránh trùng lặp)
+
+- **FE không lặp lại bảng validate** — chỉ ghi "xem `DD-API-<NNN>-VAL*`" và mô tả validate **hiển thị
+  ra sao** (màu, vị trí, `role="alert"`).
+- **FE không lặp lại luồng server** — chỉ mô tả sự kiện người dùng (submit, click) rồi trỏ "xem
+  `DD-API-<NNN>-FLW*`".
+- **API không lặp lại cấu trúc bảng** — chỉ ghi field nào map cột nào, trỏ "xem `DD-BE-<NNN>-DB*`" hoặc
+  `DD-DATA-<NNN>` cho định nghĩa bảng gốc.
+- **BE không lặp lại HTTP contract** — chỉ mô tả query/mutation, cache, ràng buộc dữ liệu; request/response
+  shape thuộc về API DD.
+- Mỗi file có mục "Liên kết" ở đầu, liệt kê 2 file còn lại trong bộ.
 
 ## Quy trình viết DD (làm đúng thứ tự)
 
@@ -126,6 +165,15 @@ mermaid `flowchart` hoặc `sequenceDiagram`. Ghi rõ:
 - [ ] Không thiết kế cái gì trái với `08-rui-ro-va-follow-up.md` Phần C ("đã cân nhắc, không làm")
 - [ ] Không thiết kế page/component import `lib/db` trực tiếp
 - [ ] `params`/`searchParams` được ghi là `Promise`
+
+**Bộ 3 FE/API/BE nhất quán** *(chỉ áp dụng khi đang viết bộ 3 cho 1 màn hình)*
+- [ ] Cả 3 file dùng cùng số `NNN`
+- [ ] FE không lặp bảng validate/luồng server — chỉ trỏ mã sang API
+- [ ] API không lặp cấu trúc bảng — chỉ trỏ mã sang BE/DATA
+- [ ] BE không lặp request/response HTTP — đó là việc của API
+- [ ] Mỗi file có mục "Liên kết" trỏ đúng 2 file còn lại
+- [ ] Tên field ở FE (label tiếng Việt) map đúng 1-1 với tên field ở API (`camelCase`) map đúng 1-1
+      với tên cột ở BE (`snake_case`) — không để 3 tầng dùng 3 tên khác nhau cho cùng 1 dữ liệu
 
 **Rủi ro**
 - [ ] Có mục Open Question ở đầu, mỗi câu có người chịu trách nhiệm

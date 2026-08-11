@@ -37,6 +37,8 @@ app/
     nhuong-quyen/page.tsx          ← git mv
     lien-he/page.tsx               ← git mv
     hoi-dap/page.tsx               ← MỚI (Phase 5/6, chưa tạo ở bước này)
+    khuyen-mai/page.tsx            ← MỚI (Phase 4/6)
+    khuyen-mai/[slug]/page.tsx     ← MỚI
   admin/
     login/page.tsx                 ← bare, không sidebar, KHÔNG requireAdmin
     login/LoginForm.tsx

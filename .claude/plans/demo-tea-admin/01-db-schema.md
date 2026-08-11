@@ -24,14 +24,203 @@ const timestamps = () => ({
 | Bảng | Ghi chú thiết kế |
 |---|---|
 | `product_categories` | `slug`, `name`, `description`, `sort_order`, `published`, `image_url` nullable |
-| `products` | `category_id` FK `onDelete:"restrict"`, `price integer` (VND, không phân số), `short_description`, `description` (markdown, cho detail sau), `featured`, `published`, `sort_order`, `image_url` nullable, `deleted_at` |
+| `products` | `category_id` FK `onDelete:"restrict"`, `name` + **`name_en` nullable** (menu song ngữ), `short_description`, `description` (markdown), `featured`, **`is_hot`** (badge 🔥), `published`, `sort_order`, `image_url` nullable, `deleted_at`. **KHÔNG còn cột `price`** — xem `product_variants` |
+| **`product_variants`** | **MỚI** — giá theo size. Xem mục 2.1 |
+| **`promotions`** | **MỚI** — khuyến mãi động, có CRUD. Xem mục 2.2 |
 | `news_categories` | `slug`, `name`, `sort_order`, `published` |
 | `news_articles` | `content text` (markdown), `excerpt`, `published_at date({mode:"string"})`, `published`, `cover_image_url` nullable, `deleted_at` |
-| `stores` | `slug`, `name`, `province varchar(100)` + index, `address`, `phone`, `map_url`, `latitude`/`longitude`/`opening_hours` nullable, `image_url` nullable, `published`, `sort_order`, `deleted_at` |
+| `stores` | `slug`, `name`, **`code` nullable** ("Cơ sở 26"), `province varchar(100)` + index, `address`, `phone`, `map_url`, `latitude`/`longitude`/`opening_hours` nullable, `image_url` nullable, `published`, `sort_order`, `deleted_at` |
 | `faq_categories` | `slug`, `name`, `sort_order` |
 | `faqs` | `question`, `answer` (markdown), `category_id` nullable `onDelete:"set null"`, `show_on_franchise boolean`, `published`, `sort_order`, `deleted_at` |
-| `contact_submissions` | xem bảng riêng bên dưới |
+| `contact_submissions` | xem mục 2.3 |
 | `admin_users` | xem `03-auth.md` |
+
+Tổng: **11 bảng** (9 ban đầu + `product_variants` + `promotions`).
+
+---
+
+## 2.1 `product_variants` — giá theo size
+
+### Vì sao là bảng riêng, không phải 2 cột `price_l` / `price_xl`
+
+Menu thật của Oolong Gia Gia có **3 dạng giá khác nhau ngay từ ngày đầu**, không phải rủi ro tương lai:
+
+| Dạng | Ví dụ từ menu | Số giá |
+|---|---|---|
+| L + XL | `Trà Sữa Gia Gia` 26 / 32 | 2 |
+| Chỉ L | `Trà Bí Đao Latte` 35 *(mục "Latte Gia Gia" chỉ có cột L)* | 1 |
+| Không có size | `Cà Phê Đen` 18 · `Topping` (Extra) | 1, không nhãn size |
+
+→ 2 cột cố định đã sai mô hình **từ hôm nay**: `Cà Phê Đen` phải nhồi vào `price_l` (nói dối — nó không
+có size L), và mục Latte để `price_xl = NULL` trong khi bản chất là "không bán size XL" chứ không phải
+"chưa nhập giá". Bảng variant biểu diễn đúng cả 3 dạng, và thêm size mới (M, size Tết…) không cần migration.
+
+**Giá phải trả**: form admin cần widget repeater (thêm/xoá dòng size) thay vì 2 input, và list query cần
+aggregate. Đã tính vào `04-admin-crud.md`.
+
+### Schema
+
+```ts
+export const productVariants = pgTable(
+  "product_variants",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    productId: integer("product_id")
+      .notNull()
+      // CASCADE là ĐÚNG ở đây (ngoại lệ có chủ đích so với rule "không bao giờ cascade"):
+      // variant không tồn tại độc lập, nó là phần thân của product. Xoá product mà để lại
+      // variant mồ côi là sai. Khác hoàn toàn với category -> products (con có đời sống riêng).
+      .references(() => products.id, { onDelete: "cascade" }),
+    /** "L" | "XL" | "" (không size) | "Extra" (topping). Tự do để brand thêm size mới. */
+    sizeLabel: varchar("size_label", { length: 20 }).notNull().default(""),
+    /** VND, số nguyên */
+    price: integer("price").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    ...timestamps(),
+  },
+  (t) => [
+    unique("product_variants_product_size_key").on(t.productId, t.sizeLabel),
+    index("product_variants_product_idx").on(t.productId, t.sortOrder),
+  ],
+);
+```
+
+### Quy tắc nghiệp vụ
+- **Mỗi product phải có ≥1 variant.** Không có variant = không có giá = không hiển thị được.
+  Enforce ở tầng zod (`variants: z.array(...).min(1)`), **không** ở DB (Postgres không có constraint
+  "phải có con" mà không dùng trigger).
+- `size_label` rỗng `""` nghĩa là **món không có size** → UI hiện đúng 1 giá, không hiện nhãn size.
+- Không soft delete cho bảng này — xoá variant là xoá thật (nó là phần thân của product; product mới
+  có `deleted_at`).
+
+### Đọc giá ở list view — 1 round-trip, không N+1
+
+```sql
+SELECT p.*, c.slug AS category_slug, c.name AS category_name,
+       MIN(v.price) AS price_from,
+       MAX(v.price) AS price_to,
+       COUNT(v.id)  AS variant_count
+FROM products p
+JOIN product_categories c ON c.id = p.category_id
+LEFT JOIN product_variants v ON v.product_id = p.id
+WHERE p.published AND p.deleted_at IS NULL
+GROUP BY p.id, c.slug, c.name
+ORDER BY p.sort_order, p.id
+```
+
+**Không denormalize `price_from` vào bảng `products`** — aggregate trong cùng 1 query đã đủ nhanh ở quy
+mô này (≤ vài trăm sản phẩm), còn cột denormalize thì phải đồng bộ mỗi lần sửa variant → nguồn bug.
+
+Detail view cần đủ danh sách size → dùng `json_agg` trong cùng query:
+```sql
+COALESCE(json_agg(json_build_object('sizeLabel', v.size_label, 'price', v.price)
+         ORDER BY v.sort_order) FILTER (WHERE v.id IS NOT NULL), '[]') AS variants
+```
+
+### Hiển thị
+| Trường hợp | Hiển thị |
+|---|---|
+| 1 variant, `size_label = ""` | `18.000đ` |
+| 1 variant, có nhãn | `35.000đ` *(nhãn size hiện ở detail, không hiện ở card)* |
+| ≥2 variant | Card: `26.000 – 32.000đ` · Detail: bảng từng size |
+| 0 variant *(dữ liệu lỗi)* | Card: `Liên hệ` — **không** crash, không hiện `NaN` |
+
+### Type
+```ts
+// types/product.ts
+export type ProductVariant = { sizeLabel: string; price: number };
+export type Product = {
+  slug: string; name: string; nameEn?: string | null; categorySlug: string;
+  shortDescription: string; featured?: boolean; isHot?: boolean;
+  imageUrl?: string | null;
+  priceFrom: number | null; priceTo: number | null; variantCount: number;
+};
+export type ProductDetail = Product & { description: string | null; variants: ProductVariant[] };
+```
+> ⚠️ `Product.price: number` **bị xoá**. Mọi chỗ dùng `product.price` phải đổi:
+> `components/shared/ProductCard.tsx:37`, `app/(public)/san-pham/[slug]/page.tsx`, `generateMetadata`
+> của product detail, JSON-LD `offers`, `scripts/seed-data/products.ts`.
+
+---
+
+## 2.2 `promotions` — khuyến mãi động (có CRUD)
+
+Khuyến mãi ("MUA 5 TẶNG 1", "Chúc mừng khai trương cơ sở 26"…) là **thông tin thương mại đổi liên tục**
+→ phải sửa được từ admin, không phải sửa code. Đây là entity thứ 6 có CRUD đầy đủ.
+
+```ts
+export const promotions = pgTable(
+  "promotions",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    title: varchar("title", { length: 200 }).notNull(),
+    /** Text ngắn hiện trên badge/strip, vd "MUA 5 TẶNG 1" */
+    badgeText: varchar("badge_text", { length: 60 }),
+    /** Mô tả dài (markdown) cho trang /khuyen-mai */
+    description: text("description"),
+    imageUrl: text("image_url"),
+    /** Link tới bài viết / trang chi tiết, nullable */
+    linkUrl: text("link_url"),
+    /** NULL = không giới hạn thời gian */
+    startsAt: date("starts_at", { mode: "string" }),
+    endsAt: date("ends_at", { mode: "string" }),
+    /** Chỗ hiển thị — 1 khuyến mãi có thể hiện ở nhiều nơi */
+    showOnHome: boolean("show_on_home").notNull().default(true),
+    showOnProducts: boolean("show_on_products").notNull().default(false),
+    published: boolean("published").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    ...timestamps(),
+  },
+  (t) => [
+    unique("promotions_slug_key").on(t.slug),
+    index("promotions_active_idx").on(t.published, t.startsAt, t.endsAt),
+    index("promotions_placement_idx").on(t.showOnHome, t.showOnProducts, t.sortOrder),
+  ],
+);
+```
+
+### Điều kiện "đang chạy" — dùng chung 1 helper, không copy điều kiện
+
+```ts
+// lib/queries/promotions.ts
+const active = and(
+  eq(promotions.published, true),
+  isNull(promotions.deletedAt),
+  or(isNull(promotions.startsAt), lte(promotions.startsAt, sql`CURRENT_DATE`)),
+  or(isNull(promotions.endsAt),   gte(promotions.endsAt,   sql`CURRENT_DATE`)),
+);
+```
+Exports: `getActivePromotions()`, `getHomePromotions()`, `getProductBadgePromotions()`,
+`getPromotionBySlug(slug)`, `getAllPromotionSlugs()`.
+
+> ⚠️ Điều kiện có `CURRENT_DATE` → cache **phải** có `revalidate` ngắn hơn 1 ngày, nếu không khuyến mãi
+> hết hạn vẫn hiện. Dùng `revalidate: 3600` như các query khác là đủ (tệ nhất trễ 1 giờ), **và** admin
+> sửa thì `revalidatePromotions()` làm mới ngay. Ghi rõ vào DD.
+
+### Nơi hiển thị
+| Nơi | Điều kiện | Component |
+|---|---|---|
+| Trang chủ | `show_on_home` | `components/home/PromotionStrip.tsx` (mới) |
+| Card + detail sản phẩm | `show_on_products` | badge dùng `badge_text` |
+| `/khuyen-mai` (trang public **mới**) | tất cả `active` | list + detail theo `slug` |
+
+`/khuyen-mai` là route public mới → cần metadata + vào `sitemap.ts` + breadcrumb (xem `06-seo.md`).
+
+### Phân biệt với danh mục tin tức `uu-dai-khuyen-mai`
+| | `promotions` | News category `uu-dai-khuyen-mai` |
+|---|---|---|
+| Mục đích | Badge/strip ngắn, có thời hạn, hiện xuyên site | Bài viết dài kể về chương trình |
+| Có `badge_text` | Có | Không |
+| Có `starts_at`/`ends_at` | Có | Không (chỉ `published_at`) |
+| Hiện trên card sản phẩm | Có | Không |
+
+Hai thứ **song song, không thay thế nhau**. `promotions.link_url` có thể trỏ tới bài viết tương ứng.
+
+---
+
+## 2.3 `contact_submissions`
 
 Tất cả bảng có `created_at`/`updated_at`. `updated_at` dùng cho `lastModified` trong sitemap.
 
@@ -128,8 +317,17 @@ Cột `text` (không giới hạn ở DB, giới hạn ở tầng zod): `descrip
 | `publishedAt` | Có | — | — | `^\d{4}-\d{2}-\d{2}$` | `Ngày không hợp lệ (YYYY-MM-DD)` |
 | `categoryId` | Có | 1 | — | `z.coerce.number().int().positive()` | `Vui lòng chọn danh mục` |
 | `name` (product) | Có | 2 | 200 | | `Vui lòng nhập tên sản phẩm` |
-| `price` | Có | 0 | — | `z.coerce.number().int().nonnegative()` — VND, không phân số | `Giá không hợp lệ` |
+| `nameEn` (product) | Không | — | 200 | | |
 | `shortDescription` | Không | — | 500 | | |
+| `variants` (product) | Có | **1 phần tử** | 10 phần tử | mảng; `size_label` không trùng nhau | `Cần ít nhất 1 mức giá` / `Size bị trùng` |
+| `variants[].sizeLabel` | Không | — | 20 | `""` = không có size | |
+| `variants[].price` | Có | 0 | 100.000.000 | `z.coerce.number().int()`, VND không phân số | `Giá không hợp lệ` |
+| `title` (promotion) | Có | 5 | 200 | | `Tiêu đề tối thiểu 5 ký tự` |
+| `badgeText` (promotion) | Không | — | 60 | ngắn để vừa badge | `Text badge tối đa 60 ký tự` |
+| `description` (promotion) | Không | — | — | markdown | |
+| `linkUrl` (promotion) | Không | — | — | URL hoặc path nội bộ bắt đầu `/`, hoặc `""` | `Link không hợp lệ` |
+| `startsAt` / `endsAt` (promotion) | Không | — | — | `^\d{4}-\d{2}-\d{2}$`; nếu có cả 2 thì `endsAt >= startsAt` | `Ngày kết thúc phải sau ngày bắt đầu` |
+| `code` (store) | Không | — | 40 | vd `Cơ sở 26` | |
 | `question` (faq) | Có | 5 | — | | `Câu hỏi tối thiểu 5 ký tự` |
 | `answer` (faq) | Có | 10 | — | | `Câu trả lời tối thiểu 10 ký tự` |
 | `province` (store) | Có | 2 | 100 | | `Vui lòng nhập tỉnh/thành` |
@@ -166,9 +364,10 @@ Cột `text` (không giới hạn ở DB, giới hạn ở tầng zod): `descrip
 
 ## Soft delete
 
-Áp dụng cho **4 bảng nội dung chính**: `products`, `news_articles`, `stores`, `faqs`.
+Áp dụng cho **5 bảng nội dung chính**: `products`, `news_articles`, `stores`, `faqs`, `promotions`.
 **Không** áp dụng cho: category (ít, xoá thật được vì đã có FK restrict bảo vệ), `admin_users`
-(dùng `is_active`), `contact_submissions` (xem trên).
+(dùng `is_active`), `contact_submissions` (xem trên), **`product_variants`** (là phần thân của product,
+xoá thật — product mới có `deleted_at`).
 
 ```ts
 deletedAt: timestamp("deleted_at", { withTimezone: true }),   // nullable
@@ -217,11 +416,12 @@ transaction đa câu lệnh; nếu sau này cần (vd sắp xếp lại toàn b�
 
 | File | Exports |
 |---|---|
-| `lib/queries/products.ts` | `getProductCategories`, `getProductCategoryBySlug`, `getFeaturedProducts`, `getProductsByCategory`, `getProductBySlug`, `getRelatedProducts`, `getAllProductSlugs` |
+| `lib/queries/products.ts` | `getProductCategories`, `getProductCategoryBySlug`, `getFeaturedProducts`, `getProductsByCategory`, `getProductBySlug`, `getRelatedProducts`, `getAllProductSlugs` — **tất cả đều aggregate `product_variants`** (xem mục 2.1) |
 | `lib/queries/news.ts` | `getNewsCategories`, `getNewsByCategory`, `getLatestNews(n)`, `getNewsBySlug`, `getRelatedNews`, `getAllNewsSlugs` |
 | `lib/queries/stores.ts` | `getStores`, `getProvinces`, `getStoresByProvince`, `getStoreCount` |
 | `lib/queries/faqs.ts` | `getFaqGroups`, `getFranchiseFaqs` |
-| `lib/queries/admin/*.ts` | `listNews()`, `getNewsById(id)`, `listSubmissions(filter)`, … |
+| **`lib/queries/promotions.ts`** | `getActivePromotions`, `getHomePromotions`, `getProductBadgePromotions`, `getPromotionBySlug`, `getAllPromotionSlugs` — dùng chung điều kiện `active` (mục 2.2) |
+| `lib/queries/admin/*.ts` | `listNews()`, `getNewsById(id)`, `listSubmissions(filter)`, `listPromotions()`, `getProductWithVariants(id)`, … |
 
 **2 rule cứng:**
 1. `lib/queries/*` (public) **luôn** filter `published = true` **và** `notDeleted(...)`.
@@ -275,6 +475,7 @@ export const CACHE_TAGS = {
   products: "products", productCategories: "product-categories",
   news: "news",         newsCategories: "news-categories",
   stores: "stores",     faqs: "faqs",
+  promotions: "promotions",
 } as const;
 ```
 
@@ -296,17 +497,38 @@ export function revalidateStores()            { /* tag + "/he-thong-cua-hang", "
 export function revalidateFaqs()              { /* tag + "/hoi-dap", "/nhuong-quyen" */ }
 export function revalidateProductCategories() { /* tag products + productCategories + revalidatePath("/", "layout") */ }
 export function revalidateNewsCategories()    { /* tag news + newsCategories + revalidatePath("/", "layout") */ }
+
+/**
+ * Khuyến mãi hiện ở NHIỀU nơi: strip trang chủ, badge trên card + detail sản phẩm,
+ * và trang /khuyen-mai. Sửa 1 khuyến mãi phải làm mới hết -> KHÔNG được chỉ revalidate /khuyen-mai.
+ */
+export function revalidatePromotions() {
+  revalidateTag(CACHE_TAGS.promotions);
+  revalidatePath("/");
+  revalidatePath("/khuyen-mai");
+  revalidatePath("/khuyen-mai/[slug]", "page");
+  revalidatePath("/san-pham");                        // badge trên card
+  revalidatePath("/san-pham/[slug]", "page");         // badge trên detail
+  revalidatePath("/san-pham/danh-muc/[slug]", "page");
+}
 ```
 
 **Category đổi phải `revalidatePath("/", "layout")`** — `Header` và `Footer` render danh sách danh mục
 trên **mọi** trang, chúng sống trong `app/(public)/layout.tsx`.
 
+**Sửa variant giá phải gọi `revalidateProducts()`** — variant không có hàm revalidate riêng vì nó không
+bao giờ hiển thị độc lập, luôn đi cùng product.
+
 ## Seed
 
-- Copy nội dung `data/*.ts` hiện tại sang `scripts/seed-data/{products,news,stores,faqs}.ts` (thêm bộ FAQ
-  khởi đầu vì hiện chưa có).
-- `scripts/seed.ts`: insert theo thứ tự category → item, dùng `ON CONFLICT (slug) DO UPDATE` để chạy lại
-  được nhiều lần; join `content: string[]` thành markdown bằng `"\n\n"`; **skip `san-pham-noi-bat`**.
+- Copy nội dung `data/*.ts` hiện tại sang `scripts/seed-data/{products,news,stores,faqs,promotions}.ts`
+  (thêm bộ FAQ + bộ khuyến mãi khởi đầu vì hiện chưa có).
+- **`scripts/seed-data/products.ts` phải đổi cấu trúc**: mỗi sản phẩm giờ có `variants: [{sizeLabel, price}]`
+  thay vì `price: number`. Lấy giá thật từ ảnh menu (L/XL), món không có size thì `sizeLabel: ""`.
+- `scripts/seed.ts`: insert theo thứ tự category → product → variant → item khác; dùng
+  `ON CONFLICT (slug) DO UPDATE` để chạy lại được; với variant thì `DELETE` variant cũ của product rồi
+  insert lại (đơn giản và đúng vì variant không có ý nghĩa độc lập); join `content: string[]` thành
+  markdown bằng `"\n\n"`; **skip `san-pham-noi-bat`**.
 - `scripts/seed-admin.ts`: idempotent (đã có thì update password) → kiêm luôn escape hatch reset mật khẩu.
 - Chạy: `npm run db:seed` rồi `npm run db:seed:admin`. Verify bằng `npm run db:studio`.
 
@@ -316,8 +538,18 @@ trên **mọi** trang, chúng sống trong `app/(public)/layout.tsx`.
 // types/news.ts
 export type NewsListItem = NewsArticle & { categoryName: string };
 export type NewsDetail   = NewsListItem & { contentMarkdown: string };
-// types/product.ts
+
+// types/product.ts — xem mục 2.1 (Product KHÔNG còn field `price`)
+export type ProductVariant = { sizeLabel: string; price: number };
 export type ProductWithCategory = Product & { categoryName: string };
+
+// types/promotion.ts (mới)
+export type Promotion = {
+  slug: string; title: string; badgeText: string | null;
+  description: string | null; imageUrl: string | null; linkUrl: string | null;
+  startsAt: string | null; endsAt: string | null;
+};
+
 // types/faq.ts (mới)
 export type Faq      = { id: number; question: string; answer: string };
 export type FaqGroup = { slug: string; name: string; items: Faq[] };

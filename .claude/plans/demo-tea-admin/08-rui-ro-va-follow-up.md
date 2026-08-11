@@ -115,9 +115,11 @@
 
 ---
 
-## Phần B — Trạng thái 16 hạn chế đã trao đổi
+## Phần B — Trạng thái 16 hạn chế đã trao đổi (đợt 1, trước khi có ảnh menu thật)
 
 Toàn bộ hạn chế đã thảo luận trước khi chốt plan, để không mục nào bị rơi mất.
+*(Đợt 2 — 14 mục #17–#30 phát sinh sau khi có ảnh menu thật — xem Phần B2 ngay dưới. Tổng hiện tại:
+30 mục.)*
 
 | # | Hạn chế | Trạng thái | Ghi chú |
 |---|---|---|---|
@@ -145,25 +147,29 @@ Không mục nào bị bỏ quên — mỗi mục đều có lý do ghi rõ.
 
 ## Phần B2 — Hạn chế MỚI phát sinh sau khi có ảnh menu thật (Oolong Gia Gia)
 
-Phát hiện khi đọc ảnh menu người dùng cung cấp. **3 mục đầu là gap schema thật, phải quyết định
-trước khi chạy migration ở Bước 2** — sửa schema sau khi đã có dữ liệu tốn công hơn nhiều.
+Phát hiện khi đọc ảnh menu người dùng cung cấp. Mục #17 và #20 **đã được chốt** (không còn chặn) —
+giữ nguyên số thứ tự để không phá vỡ tham chiếu ở các file khác.
 
-| # | Hạn chế mới | Mức độ | Đề xuất |
+| # | Hạn chế mới | Mức độ | Quyết định |
 |---|---|---|---|
-| 17 | **Menu thật có 2 size (L / XL) với 2 giá khác nhau** cho gần như mọi món. Schema hiện tại chỉ có `products.price integer` — 1 giá/sản phẩm. | 🔴 **Chặn** | Thêm `price_l` + `price_xl` (nullable) hoặc bảng `product_variants(product_id, size, price)`. Với đúng 2 size cố định thì **2 cột đơn giản hơn hẳn** một bảng variant. `ProductCard` hiện render 1 giá → phải đổi thành "26 / 32". Cần chốt trước Bước 2 |
-| 18 | **Menu song ngữ**: mỗi món có tên Việt + tên Anh ("Trà Sữa Gia Gia / Gia Gia Milk Tea"). Schema chỉ có `name`. | 🟡 Nên có | Thêm `name_en` nullable. Rẻ, và tránh phải migration sau. **Không** biến thành hệ thống i18n đầy đủ (site vẫn vi-only, xem #14) |
-| 19 | **Topping tính giá "Extra"**, không phải giá độc lập; và có món đánh dấu "hot" 🔥 | 🟡 Nên có | Topping đã là 1 category → dùng luôn `price` làm giá cộng thêm, thêm `is_hot boolean` cho badge. Rẻ |
-| 20 | **Khuyến mãi "Mua 5 tặng 1"** xuất hiện trên menu + nhiều poster → là thông tin thương mại đang chạy, admin sẽ muốn sửa | 🟡 Follow-up | Không tạo entity `promotions` lần này. Tạm để text trong `data/about.ts` hoặc 1 dòng trong `BRAND`. Nếu người dùng muốn đổi thường xuyên → thêm bảng sau |
-| 21 | **Cửa hàng có mã cơ sở** ("Cơ sở 26") và menu có QR/số điện thoại riêng từng cửa hàng | 🟢 Nhỏ | `stores` thêm `code` nullable. Cột `phone` đã có |
-| 22 | **Brand có mascot** (giọt trà cyan) xuất hiện ở gần như mọi ấn phẩm → là asset quan trọng, không chỉ logo | 🟢 Nhỏ | Thêm `logo.mascot` vào `BRAND`; cần file PNG/SVG từ người dùng. Đã ghi vào `PROGRESS.md` mục chờ |
+| 17 | **Menu thật có 3 dạng giá**: L+XL (2 giá), chỉ L (1 giá có nhãn), không size (1 giá, vd Cà Phê Đen/Topping). Không phải chỉ 2 size cố định như ước tính ban đầu. | ✅ **Đã chốt** | Bảng riêng **`product_variants`** (không phải 2 cột `price_l`/`price_xl`) — 2 cột sai mô hình ngay từ hôm nay vì có món không có size. Xem `01-db-schema.md` mục 2.1. `Product.price` bị xoá hẳn, thay bằng `priceFrom`/`priceTo` aggregate |
+| 18 | **Menu song ngữ**: mỗi món có tên Việt + tên Anh ("Trà Sữa Gia Gia / Gia Gia Milk Tea"). | ✅ **Đã chốt** | `products.name_en` nullable. **Không** biến thành hệ thống i18n đầy đủ (site vẫn vi-only, xem #14) |
+| 19 | **Topping tính giá "Extra"**, không phải giá độc lập; và có món đánh dấu "hot" 🔥 | ✅ **Đã chốt** | Topping vẫn là 1 `product_category` bình thường, giá "Extra" chính là `product_variants.price` của nó (không cần cột riêng). Thêm `products.is_hot boolean` cho badge |
+| 20 | **Khuyến mãi "Mua 5 tặng 1"** xuất hiện trên menu + nhiều poster → là thông tin thương mại đang chạy, admin sẽ muốn sửa | ✅ **Đã chốt — đổi quyết định ban đầu** | Ban đầu định để static trong `data/about.ts`. **Đổi sang entity `promotions` có CRUD đầy đủ** + trang public `/khuyen-mai`, vì tần suất đổi cao hơn brand copy tĩnh. Xem `01-db-schema.md` mục 2.2 |
+| 21 | **Cửa hàng có mã cơ sở** ("Cơ sở 26") và menu có QR/số điện thoại riêng từng cửa hàng | ✅ **Đã chốt** | `stores.code` nullable. Cột `phone` đã có |
+| 22 | **Brand có mascot** (giọt trà cyan) xuất hiện ở gần như mọi ấn phẩm → là asset quan trọng, không chỉ logo | 🟢 Chờ asset | Cần thêm `logo.mascot` vào `BRAND`; cần file PNG/SVG từ người dùng. Đã ghi vào `PROGRESS.md` mục chờ |
 | 23 | **Netlify Blobs không công bố quota free tier** | ⚠️ Chấp nhận | Không verify được; theo dõi khi dùng thật |
 | 24 | **`netlify dev` dùng sandbox store riêng, không đọc được data production** | ⚠️ Chấp nhận | Đúng như thiết kế adapter: dev dùng filesystem, không kỳ vọng thấy ảnh production |
 | 25 | **Ảnh upload ở deploy preview ghi chung store với production** (`getStore` là site-wide) | ⚠️ Chấp nhận | Đã ghi ở Phần A #25 |
 | 26 | **Mỗi request ảnh = 1 function invocation** (Blobs không có public URL) | 🟡 Giảm nhẹ | Content-hash key + `Cache-Control: immutable` + Netlify Image CDN cache. Đã xử lý ở `04b` |
+| 27 | **`product_variants` không soft delete, `onDelete: "cascade"`** — ngoại lệ duy nhất với rule "không bao giờ cascade" | ✅ Ngoại lệ có chủ đích | Variant là phần thân của product, không tồn tại độc lập, không được tham chiếu từ đâu → xoá product mà để variant mồ côi mới là sai. Khác hoàn toàn category→products (con có đời sống riêng). Xem `01-db-schema.md` mục 2.1 |
+| 28 | **`promotions` phụ thuộc `CURRENT_DATE`** để tính "đang chạy" → tự hết hạn mà không ai bấm gì, nhưng cache 1h có thể hiển thị trễ | 🟡 Giảm nhẹ | Chấp nhận độ trễ tối đa 1h (`revalidate: 3600`, giống mọi query khác); admin sửa thủ công thì `revalidatePromotions()` làm mới ngay. Xem `04-admin-crud.md` |
+| 29 | **`revalidatePromotions()` là hàm revalidate lan rộng nhất** — phải làm mới cả trang chủ, `/khuyen-mai`, và 3 route sản phẩm (badge hiện trên card + detail) | ⚠️ Cần cẩn thận khi code | Dễ quên 1 trong 6 `revalidatePath` nếu copy-paste từ hàm khác. Xem `01-db-schema.md` |
+| 30 | **Mảng `variants` không đi qua `Object.fromEntries(formData)`** khi submit form sản phẩm | ✅ Đã chốt | Submit dạng JSON string trong 1 field ẩn, server `JSON.parse` trước `safeParse`. Xem `04-admin-crud.md` |
 
-**Mục #17 là quan trọng nhất** — nó đổi cả `types/product.ts`, `ProductCard`, seed data, form admin và
-JSON-LD `offers` (2 giá → dùng `AggregateOffer` với `lowPrice`/`highPrice` thay vì `Offer` đơn).
-Phải hỏi người dùng chốt cách làm trước khi viết schema.
+**#17 và #20 đổi quyết định gốc so với lúc lên plan ban đầu** — không phải bug, mà là plan được cập
+nhật khi có thông tin thật (ảnh menu) chính xác hơn giả định ban đầu. Ghi lại rõ để không ai hỏi lại
+"sao lúc đầu nói để static mà giờ lại có CRUD".
 
 ---
 
